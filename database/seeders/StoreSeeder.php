@@ -84,9 +84,9 @@ class StoreSeeder extends Seeder
 
         if (! Banner::exists()) {
             $banners = [
-                ['YENİ SEZON · DEMO KOLEKSİYON', 'BU ŞEHRİN HİKÂYESİ, BİR TAKIMIN ÖTESİNDE.', 'Van Gölü\'nden tribünlere uzanan özgün tasarımlar. Taraftarın tutkusu, şehrin ruhu.', 'Koleksiyonu Keşfet', '/magaza', 'lake'],
-                ['TRİBÜN KÜLTÜRÜ', 'OMUZ OMUZA, SES SESE.', 'Meşalelerin rengini taşıyan hoodie, atkı ve eşofmanlar.', 'Tribün Serisi', '/koleksiyon/tribun-kulturu', 'tribune'],
-                ['TARİHİ VAN', 'SURLARDAN SOKAĞA.', 'Kale, ada ve şehir silüetinden doğan streetwear.', 'Tarihi Van Serisi', '/koleksiyon/tarihi-van', 'castle'],
+                ['KIŞ 26 · DEMO KOLEKSİYON', 'SOKAK HERKESİN.', 'Van\'dan çıkan, herkese yakışan oversize kesimler. Taraftar olan da, olmayan da.', 'Drop\'u gör', '/magaza', 'lake'],
+                ['TRİBÜN SERİSİ', 'SESİNİ YÜKSELT.', 'Meşale renginde hoodie, atkı ve eşofmanlar. Maç günü de, sıradan bir salı da.', 'Tribün Serisi', '/koleksiyon/tribun-kulturu', 'tribune'],
+                ['TARİHİ VAN', 'SURLARDAN SOKAĞA.', 'Kale, ada ve şehir silüetinden doğan grafikler. Bin yıllık hikâye, bugünün kesimi.', 'Tarihi Van Serisi', '/koleksiyon/tarihi-van', 'castle'],
             ];
             foreach ($banners as $i => [$eyebrow, $title, $sub, $btn, $url, $scene]) {
                 Banner::create([
