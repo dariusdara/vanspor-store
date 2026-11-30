@@ -11,10 +11,10 @@ class Setting extends Model
 
     public const DEFAULTS = [
         'store_name' => 'VANSPOR STORE',
-        'store_tagline' => 'TARAFTARIN TUTKUSU, ŞEHRİN RUHU.',
-        'hero_slogan' => 'BU ŞEHRİN HİKÂYESİ, BİR TAKIMIN ÖTESİNDE.',
+        'store_tagline' => 'VAN\'DAN SOKAĞA. HERKES İÇİN.',
+        'hero_slogan' => 'SOKAK HERKESİN.',
         'logo' => null,
-        'announcement' => 'DEMO MAĞAZA · Gerçek satış yapılmaz · 750 TL üzeri siparişlerde kargo ücretsiz (örnek kampanya)',
+        'announcement' => 'Demo mağaza · Gerçek satış yapılmaz · 750 TL üzeri kargo bedava (örnek kampanya) · Yeni drop yayında',
         'contact_email' => 'iletisim@ornek-vansporstore.test',
         'contact_phone' => '+90 432 000 00 00',
         'contact_address' => 'İskele Cad. No:65, İpekyolu / Van (temsili adres)',

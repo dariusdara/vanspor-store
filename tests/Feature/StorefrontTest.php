@@ -34,7 +34,7 @@ class StorefrontTest extends TestCase
     public function test_public_pages_render(): void
     {
         $p = Product::first();
-        $this->get('/')->assertOk()->assertSee('VANSPOR')->assertSee('Çok satanlar')->assertSee('Yeni gelenler');
+        $this->get('/')->assertOk()->assertSee('VANSPOR')->assertSee('Çok satanlar')->assertSee('Yeni drop');
         $this->get('/magaza')->assertOk();
         $this->get('/magaza?kategori=hoodie&sirala=fiyat-artan')->assertOk()->assertSee('Hoodie');
         $this->get('/magaza?q=kedi')->assertOk()->assertSee('Van Kedisi');
