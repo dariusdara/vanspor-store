@@ -20,7 +20,7 @@ $categories = [
     ['sweatshirt', 'Sweatshirt', 'sweatshirt', 'Bisiklet yaka, ribanalı klasik sweatshirt.'],
     ['atki', 'Atkı', 'scarf', 'Tribünün vazgeçilmezi örme atkılar.'],
     ['sapka', 'Şapka', 'cap', 'Nakışlı, ayarlanabilir kep ve şapkalar.'],
-    ['esofman', 'Eşofman', 'tracksuit', 'Fermuarlı üst ve şeritli alttan oluşan takımlar.'],
+    ['esofman', 'Eşofman', 'tracksuit', 'Kapüşonlu üst ve jogger alttan oluşan takımlar.'],
     ['bez-canta', 'Bez Çanta', 'tote', 'Kalın kanvas, her güne bir Van hikâyesi.'],
     ['kupa', 'Kupa', 'mug', 'Sabah çayından maç gecesine seramik kupalar.'],
     ['anahtarlik', 'Anahtarlık', 'keychain', 'Akrilik, hafif ve dayanıklı anahtarlıklar.'],
@@ -64,7 +64,7 @@ $typeInfo = [
     'oversize' => [['%100 pamuk, 220 g/m² ağır gramaj', 'Düşük omuz, bol kesim', 'Kalın ribana yaka', 'Ön ve sırt baskı'], ['S', 'M', 'L', 'XL'], 'Oversize kalıp; normal kalıp için bir beden küçük seçin.'],
     'hoodie' => [['%80 pamuk %20 polyester, 3 iplik şardonlu', 'Çift katlı kapüşon, ayarlanabilir ip', 'Kanguru cep', 'Ribanalı bilek ve etek'], ['XS', 'S', 'M', 'L', 'XL', 'XXL'], 'Rahat kalıp. Göğüs çevresi M beden: 112 cm (temsili).'],
     'sweatshirt' => [['%70 pamuk %30 polyester, şardonlu', 'Bisiklet yaka', 'Ribanalı bilek ve etek', 'Nakış ve baskı detay'], ['XS', 'S', 'M', 'L', 'XL', 'XXL'], 'Regular kalıp. Kendi bedeninizi seçin.'],
-    'tracksuit' => [['Dalgıç kumaş, esnek yapı', 'Tam boy fermuarlı üst', 'Kol ve paçada kontrast şerit', 'Lastikli, bağcıklı bel'], ['S', 'M', 'L', 'XL', 'XXL'], 'Üst ve alt aynı beden olarak gönderilir.'],
+    'tracksuit' => [['Şardonlu, yumuşak iç yüzey', 'Kapüşonlu üst, kanguru cep', 'Manşetli jogger paça', 'Lastikli, bağcıklı bel'], ['S', 'M', 'L', 'XL', 'XXL'], 'Üst ve alt aynı beden olarak gönderilir.'],
     'scarf' => [['Akrilik örme, çift taraflı desen', 'Püsküllü uçlar', 'Ölçü: 140 x 18 cm', 'Elde yıkama önerilir'], ['Standart'], 'Tek ebat: 140 x 18 cm.'],
     'cap' => [['%100 pamuk twill', 'Ön panelde 3D nakış', 'Arkadan ayarlanabilir metal tokalı', 'Havalandırma delikleri'], ['Standart'], 'Ayarlanabilir: 54–60 cm baş çevresi.'],
     'tote' => [['12 oz kalın kanvas', 'Uzun sap, omuzda taşıma', 'İç cep', 'Ölçü: 38 x 42 cm'], ['Standart'], 'Ölçü: 38 x 42 cm, sap boyu 65 cm.'],
@@ -114,7 +114,7 @@ $products = [
     ['SP-002', 'Van Kedisi Kep', 'sapka', 'cap', 'cat', ['beyaz', 'krem'], 479, 549, 'n', ['van-kedisi'], 'Neşeli nakış, ayarlanabilir.', 'MİYAV'],
     ['SP-003', 'Dağ Silüeti Kep', 'sapka', 'cap', 'mountain', ['antrasit', 'kirmizi'], 449, null, '', ['tarihi-van'], 'Erek zirvesi nakışı.', 'EREK'],
 
-    ['ES-001', 'Tribün Eşofman Takımı', 'esofman', 'tracksuit', 'type', ['siyah', 'bordo'], 1899, 2199, 'fb', ['tribun-kulturu'], 'Kontrast şeritli fermuarlı takım.', 'VAN 65'],
+    ['ES-001', 'Tribün Eşofman Takımı', 'esofman', 'tracksuit', 'type', ['siyah', 'bordo'], 1899, 2199, 'fb', ['tribun-kulturu'], 'Kapüşonlu üst, jogger alt. Tek parça gibi duran takım.', 'VAN 65'],
     ['ES-002', 'Şehir Eşofman Takımı', 'esofman', 'tracksuit', 'ring', ['antrasit', 'kirmizi'], 1899, null, 'n', ['65-serisi'], 'Günlük kullanıma uygun esnek kumaş.', 'ŞEHRİN RUHU'],
     ['ES-003', 'Göl Antrenman Takımı', 'esofman', 'tracksuit', 'lake', ['gri', 'siyah'], 1799, null, '', ['gol-serisi'], 'Hafif, nefes alan yapı.', 'GÖL 65'],
 
