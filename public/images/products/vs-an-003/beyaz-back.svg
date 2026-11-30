@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" preserveAspectRatio="xMidYMid slice" font-family="'Archivo Black','Arial Black',Impact,Arial,sans-serif"><defs>
+  <radialGradient id="bg87e58f" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#f6f5f3"/><stop offset="1" stop-color="#dcdad6"/></radialGradient>
+  <linearGradient id="sh87e58f" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+  <linearGradient id="vs87e58f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+  <radialGradient id="fl87e58f" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <pattern id="kn87e58f" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 4h8M4 0v8" stroke="#000" stroke-opacity=".05" stroke-width="1"/></pattern>
+</defs>
+<rect width="800" height="1000" fill="url(#bg87e58f)"/>
+<ellipse cx="400" cy="900" rx="300" ry="34" fill="url(#fl87e58f)"/><circle cx="400" cy="210" r="62" fill="none" stroke="#9b9b9b" stroke-width="12"/><circle cx="400" cy="210" r="62" fill="none" stroke="#e6e6e6" stroke-width="4" stroke-dasharray="40 300"/><rect x="392" y="268" width="16" height="44" rx="6" fill="none" stroke="#9b9b9b" stroke-width="7"/><rect x="270" y="320" width="260" height="400" rx="56" fill="#F7F5F2" stroke="#fff" stroke-opacity=".6" stroke-width="6"/><circle cx="400" cy="356" r="14" fill="#e8e6e2" stroke="#9b9b9b" stroke-width="4"/><text x="400" y="540" text-anchor="middle" font-size="40" fill="#121212">VAN</text><path d="M290 360 Q300 340 330 336 V700 Q290 690 290 660 Z" fill="#fff" opacity=".18"/></svg>

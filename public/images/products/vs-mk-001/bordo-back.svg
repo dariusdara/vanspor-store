@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" preserveAspectRatio="xMidYMid slice" font-family="'Archivo Black','Arial Black',Impact,Arial,sans-serif"><defs>
+  <radialGradient id="bg384517" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#f6f5f3"/><stop offset="1" stop-color="#dcdad6"/></radialGradient>
+  <linearGradient id="sh384517" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+  <linearGradient id="vs384517" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+  <radialGradient id="fl384517" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <pattern id="kn384517" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 4h8M4 0v8" stroke="#000" stroke-opacity=".05" stroke-width="1"/></pattern>
+</defs>
+<rect width="800" height="1000" fill="url(#bg384517)"/>
+<ellipse cx="400" cy="900" rx="300" ry="34" fill="url(#fl384517)"/><path d="M170 420 L400 340 L630 420 L400 500 Z" fill="#cda87f"/><path d="M170 420 L400 500 V840 L170 760 Z" fill="#c69c6d"/><path d="M630 420 L400 500 V840 L630 760 Z" fill="#a8855d"/><path d="M285 380 L515 460 V800" stroke="#7A1428" stroke-width="26" fill="none"/><g transform="matrix(1 .35 0 1 0 0)"><text x="285" y="510" text-anchor="middle" font-size="26" fill="#3a2a1a">VAN&apos;DAN SEVGİLERLE</text></g></svg>
