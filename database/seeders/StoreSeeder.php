@@ -82,6 +82,21 @@ class StoreSeeder extends Seeder
             $product->collections()->sync(array_map(fn ($s) => $colModels[$s]->id, $cols));
         }
 
+        // Vitrin kartları için kategori/koleksiyon görsellerini ürün fotoğraflarından seç.
+        foreach ($catModels as $cat) {
+            $p = $cat->products()->orderByDesc('is_featured')->orderBy('id')->first();
+            if ($p && str_ends_with($p->main_image, '.webp')) {
+                $cat->update(['image' => $p->main_image]);
+            }
+        }
+        foreach ($colModels as $col) {
+            $p = $col->products()->whereHas('category', fn ($q) => $q->whereIn('slug', ['hoodie', 'sweatshirt', 'esofman']))->orderBy('products.id')->first()
+                ?? $col->products()->orderBy('products.id')->first();
+            if ($p && str_ends_with($p->main_image, '.webp')) {
+                $col->update(['image' => $p->main_image]);
+            }
+        }
+
         if (! Banner::exists()) {
             $banners = [
                 ['KIŞ 26 · DEMO KOLEKSİYON', 'SOKAK HERKESİN.', 'Van\'dan çıkan, herkese yakışan oversize kesimler. Taraftar olan da, olmayan da.', 'Drop\'u gör', '/magaza', 'lake'],

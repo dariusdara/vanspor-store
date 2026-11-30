@@ -40,7 +40,7 @@ class StorefrontTest extends TestCase
         $this->get('/magaza?q=kedi')->assertOk()->assertSee('Van Kedisi');
         $this->get('/urun/'.$p->slug)->assertOk()->assertSee($p->name)->assertSee($p->code)->assertSee('Benzer ürünler');
         $this->get('/koleksiyon/'.Collection::first()->slug)->assertOk();
-        $this->get('/sepet')->assertOk()->assertSee('Sepetin boş');
+        $this->get('/sepet')->assertOk()->assertSee('Sepet bomboş');
         $this->get('/demo-hakkinda')->assertOk();
         $this->get('/urun/olmayan-urun')->assertNotFound();
     }
@@ -63,7 +63,7 @@ class StorefrontTest extends TestCase
 
     public function test_sql_injection_attempt_in_search_is_harmless(): void
     {
-        $this->get('/magaza?q='.urlencode("' OR 1=1 -- "))->assertOk()->assertSee('Sonuç bulunamadı');
+        $this->get('/magaza?q='.urlencode("' OR 1=1 -- "))->assertOk()->assertSee('Burada kimse yok');
         $this->assertGreaterThanOrEqual(50, Product::count());
     }
 

@@ -3,16 +3,16 @@
 
 @section('content')
 <div class="container-x pt-10 lg:pt-14">
-    <ol class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-tas-500">
+    <ol class="flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-wider text-tas-500">
         <li><a href="{{ route('cart.index') }}" class="hover:text-ink">1 · Sepet</a></li><li>—</li>
-        <li class="text-ink">2 · Teslimat bilgileri</li><li>—</li><li>3 · Onay</li>
+        <li class="bg-asit text-ink border-2 border-ink px-2 py-0.5">2 · Teslimat bilgileri</li><li>—</li><li>3 · Onay</li>
     </ol>
-    <h1 class="h-display text-4xl lg:text-6xl mt-4">Demo sipariş</h1>
+    <h1 class="h-display text-5xl lg:text-8xl mt-4 leading-[0.9]">Demo sipariş</h1>
     <form method="post" action="{{ route('checkout.store') }}" class="mt-10 grid lg:grid-cols-12 gap-10" novalidate>
         @csrf
         <div class="lg:col-span-8 space-y-10">
             <fieldset>
-                <legend class="font-display uppercase text-xl">İletişim</legend>
+                <legend class="font-display uppercase text-3xl">İletişim</legend>
                 <div class="mt-5 grid sm:grid-cols-2 gap-5">
                     @foreach([['customer_name', 'Ad soyad', 'text', 'name', true], ['customer_phone', 'Telefon', 'tel', 'tel', true], ['customer_email', 'E-posta', 'email', 'email', true]] as [$n, $l, $t, $ac, $req])
                         <div class="{{ $n === 'customer_email' ? 'sm:col-span-2' : '' }}">
@@ -24,7 +24,7 @@
                 </div>
             </fieldset>
             <fieldset>
-                <legend class="font-display uppercase text-xl">Teslimat adresi</legend>
+                <legend class="font-display uppercase text-3xl">Teslimat adresi</legend>
                 <div class="mt-5 grid sm:grid-cols-2 gap-5">
                     <div>
                         <label for="city" class="label">İl <span class="text-kirmizi">*</span></label>
@@ -52,8 +52,8 @@
                 </div>
             </fieldset>
             <fieldset>
-                <legend class="font-display uppercase text-xl">Ödeme</legend>
-                <div class="mt-5 border-2 border-ink bg-white p-5 flex gap-4">
+                <legend class="font-display uppercase text-3xl">Ödeme</legend>
+                <div class="mt-5 border-2 border-ink bg-white shadow-hard-sm p-5 flex gap-4">
                     <span class="h-5 w-5 rounded-full border-[6px] border-ink shrink-0 mt-0.5"></span>
                     <div>
                         <p class="font-semibold">Demo sipariş (ödeme alınmaz)</p>

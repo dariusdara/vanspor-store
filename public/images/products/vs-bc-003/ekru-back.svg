@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" preserveAspectRatio="xMidYMid slice" font-family="'Archivo Black','Arial Black',Impact,Arial,sans-serif"><defs>
-  <radialGradient id="bgb59913" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#f6f5f3"/><stop offset="1" stop-color="#dcdad6"/></radialGradient>
-  <linearGradient id="shb59913" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
-  <linearGradient id="vsb59913" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
-  <radialGradient id="flb59913" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-  <pattern id="knb59913" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 4h8M4 0v8" stroke="#000" stroke-opacity=".05" stroke-width="1"/></pattern>
-</defs>
-<rect width="800" height="1000" fill="url(#bgb59913)"/>
-<ellipse cx="400" cy="900" rx="300" ry="34" fill="url(#flb59913)"/><path d="M300 380 Q300 190 400 190 Q500 190 500 380" stroke="#c6bfb3" stroke-width="26" fill="none"/><path d="M210 370 H590 L606 870 H194 Z" fill="#E9E1D3"/><path d="M210 370 H590 V400 H210 Z" fill="#c6bfb3" opacity=".6"/><path d="M210 370 H590 L606 870 H194 Z" fill="url(#knb59913)"/><path d="M210 370 H590 L606 870 H194 Z" fill="url(#shb59913)"/><path d="M210 370 H590 L606 870 H194 Z" fill="url(#vsb59913)"/><text x="400" y="640" text-anchor="middle" font-size="34" fill="#121212" letter-spacing="6">GÖL</text><text x="400" y="680" text-anchor="middle" font-size="14" fill="#121212" letter-spacing="5" opacity=".8">VANSPOR STORE · DEMO</text></svg>
