@@ -131,7 +131,7 @@
                         @else
                             @forelse($product->collections as $col)
                                 <a href="{{ route('collection', $col) }}" class="flex items-center gap-4 py-2 group">
-                                    <img src="{{ asset($col->image) }}" alt="" class="h-16 w-14 object-cover bg-white border-2 border-ink" loading="lazy">
+                                    <img src="{{ media($col->image) }}" alt="" class="h-16 w-14 object-cover bg-white border-2 border-ink" loading="lazy">
                                     <span><span class="block font-semibold text-ink group-hover:text-kirmizi">{{ $col->name }}</span><span class="text-xs">{{ $col->tagline }}</span></span>
                                 </a>
                             @empty

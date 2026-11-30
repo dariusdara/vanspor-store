@@ -70,7 +70,7 @@ class Product extends Model
             $out[] = [
                 'color' => $c['name'],
                 'hex' => $c['hex'] ?? '#999999',
-                'views' => array_map(fn ($p) => asset($p), $views),
+                'views' => array_map(fn ($p) => media($p), $views),
             ];
         }
 
@@ -79,7 +79,7 @@ class Product extends Model
 
     public function imageUrl(): string
     {
-        return $this->main_image ? asset($this->main_image) : asset('images/placeholder.svg');
+        return $this->main_image ? media($this->main_image) : asset('images/placeholder.svg');
     }
 
     public function secondImageUrl(): ?string
@@ -87,6 +87,6 @@ class Product extends Model
         $first = $this->colors[0]['name'] ?? null;
         $back = $first ? ($this->images[$first]['back'] ?? null) : null;
 
-        return $back ? asset($back) : null;
+        return $back ? media($back) : null;
     }
 }

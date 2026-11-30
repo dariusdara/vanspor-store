@@ -13,3 +13,19 @@ if (! function_exists('setting')) {
         return \App\Models\Setting::get($key, $default);
     }
 }
+
+if (! function_exists('media')) {
+    /** Public dosya adresi + değişiklik zamanı sürümü; dosya güncellenince tarayıcı/CDN önbelleği yenilenir. */
+    function media(?string $path): ?string
+    {
+        if (! $path) {
+            return null;
+        }
+        if (preg_match('#^https?://#', $path)) {
+            return $path;
+        }
+        $mtime = @filemtime(public_path($path));
+
+        return asset($path).($mtime ? '?v='.$mtime : '');
+    }
+}

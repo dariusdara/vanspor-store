@@ -113,7 +113,7 @@
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 lg:h-[700px]">
         @foreach($collections->take(5) as $i => $col)
             <a href="{{ route('collection', $col) }}" class="group relative overflow-hidden bg-ink text-white border-2 border-ink hover:shadow-hard-red transition {{ $i === 0 ? 'sm:col-span-2 lg:row-span-2 min-h-[440px]' : 'min-h-[300px]' }}">
-                <img src="{{ asset($col->image) }}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                <img src="{{ media($col->image) }}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
                 <span class="absolute top-4 left-4 font-mono text-[11px] font-bold bg-white text-ink px-2 py-1 border-2 border-ink">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }} / {{ $col->products_count }} ürün</span>
                 <div class="absolute inset-x-0 bottom-0 bg-ink border-t-2 border-ink p-5 lg:p-6 translate-y-0">
                     <h3 class="h-display {{ $i === 0 ? 'text-5xl lg:text-7xl' : 'text-3xl' }}">{{ $col->name }}</h3>
@@ -133,7 +133,7 @@
         <div class="flex gap-3 overflow-x-auto no-scrollbar snap-x pb-3">
             @foreach($categories as $cat)
                 <a href="{{ route('shop', ['kategori' => $cat->slug]) }}" class="snap-start shrink-0 w-32 sm:w-36 group">
-                    <div class="aspect-square overflow-hidden bg-white border-2 border-ink group-hover:shadow-hard-sm transition"><img src="{{ asset($cat->image) }}" alt="" loading="lazy" class="h-full w-full object-cover group-hover:scale-105 transition duration-500"></div>
+                    <div class="aspect-square overflow-hidden bg-white border-2 border-ink group-hover:shadow-hard-sm transition"><img src="{{ media($cat->image) }}" alt="" loading="lazy" class="h-full w-full object-cover group-hover:scale-105 transition duration-500"></div>
                     <p class="mt-2 text-xs font-bold uppercase">{{ $cat->name }}</p>
                     <p class="font-mono text-[10px] text-tas-500">{{ $cat->products_count }} ürün</p>
                 </a>
