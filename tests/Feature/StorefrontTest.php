@@ -70,10 +70,10 @@ class StorefrontTest extends TestCase
     public function test_cart_add_update_remove_and_totals(): void
     {
         $p = Product::where('code', 'VS-TS-001')->first();
-        $this->post('/sepet', ['product_id' => $p->id, 'color' => 'Bordo', 'size' => 'M', 'qty' => 2])->assertSessionHas('cart_added');
+        $this->post('/sepet', ['product_id' => $p->id, 'color' => 'Kırmızı', 'size' => 'M', 'qty' => 2])->assertSessionHas('cart_added');
         $this->assertSame(2, Cart::count());
         $key = array_key_first(Cart::raw());
-        $this->get('/sepet')->assertOk()->assertSee($p->name)->assertSee('Bordo');
+        $this->get('/sepet')->assertOk()->assertSee($p->name)->assertSee('Kırmızı');
 
         $this->patch("/sepet/$key", ['qty' => 3])->assertRedirect('/sepet');
         $this->assertSame(3, Cart::count());

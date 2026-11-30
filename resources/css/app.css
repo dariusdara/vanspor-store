@@ -21,7 +21,7 @@
   html { -webkit-tap-highlight-color: transparent; }
   body { @apply bg-kemik text-ink font-sans antialiased; }
   [x-cloak] { display: none !important; }
-  ::selection { @apply bg-asit text-ink; }
+  ::selection { @apply bg-kirmizi text-white; }
 }
 
 @layer components {

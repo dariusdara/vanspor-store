@@ -14,9 +14,9 @@
 
 <div class="container-x pt-8" x-data="{ filters: false }">
     <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 -mx-1 px-1">
-        <a href="{{ route('shop', request()->except('kategori', 'page')) }}" class="shrink-0 h-9 px-4 inline-flex items-center font-mono text-xs font-bold uppercase tracking-wider border-2 {{ ! $category ? 'bg-ink text-asit border-ink shadow-hard-red' : 'border-ink bg-white hover:bg-asit' }}">Tümü</a>
+        <a href="{{ route('shop', request()->except('kategori', 'page')) }}" class="shrink-0 h-9 px-4 inline-flex items-center font-mono text-xs font-bold uppercase tracking-wider border-2 {{ ! $category ? 'bg-ink text-asit border-ink shadow-hard-red' : 'border-ink bg-white hover:bg-ink hover:text-white' }}">Tümü</a>
         @foreach($categories as $cat)
-            <a href="{{ route('shop', array_merge(request()->except('page'), ['kategori' => $cat->slug])) }}" class="shrink-0 h-9 px-4 inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider border-2 {{ $category?->id === $cat->id ? 'bg-ink text-asit border-ink shadow-hard-red' : 'border-ink bg-white hover:bg-asit' }}">{{ $cat->name }} <span class="opacity-50">{{ $cat->products_count }}</span></a>
+            <a href="{{ route('shop', array_merge(request()->except('page'), ['kategori' => $cat->slug])) }}" class="shrink-0 h-9 px-4 inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider border-2 {{ $category?->id === $cat->id ? 'bg-ink text-asit border-ink shadow-hard-red' : 'border-ink bg-white hover:bg-ink hover:text-white' }}">{{ $cat->name }} <span class="opacity-50">{{ $cat->products_count }}</span></a>
         @endforeach
     </div>
 

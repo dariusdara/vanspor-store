@@ -43,7 +43,7 @@
                 </div>
             </div>
         </div>
-        <p class="mt-3 font-mono text-[10px] text-tas-500 flex items-start gap-1.5 leading-relaxed">@include('partials.icon', ['name' => 'info', 'class' => 'h-3.5 w-3.5']) Görseller temsilî ürün fotoğraflarıdır: baskı tasarımları özgündür, temel fotoğraflar Pexels lisanslıdır. Resmî lisanslı ürün değildir.</p>
+        <p class="mt-3 font-mono text-[10px] text-tas-500 flex items-start gap-1.5 leading-relaxed">@include('partials.icon', ['name' => 'info', 'class' => 'h-3.5 w-3.5']) Görseller temsilî ürün fotoğraflarıdır: baskı tasarımları Vanspor resmî mağaza demosu için özgün olarak çizildi, temel fotoğraflar Pexels lisanslıdır.</p>
     </div>
 
     {{-- Bilgi --}}

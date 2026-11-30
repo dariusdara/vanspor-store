@@ -18,7 +18,7 @@
                     </div>
                     @php($headline = $k === 0 && setting('hero_slogan') ? setting('hero_slogan') : $b->title)
                     @php($words = preg_split('/\s+/u', trim($headline)))
-                    <h1 class="h-display mt-6 text-[64px] sm:text-[96px] lg:text-[132px] xl:text-[150px] leading-[.86]">
+                    <h1 class="h-display mt-6 text-[64px] sm:text-[96px] lg:text-[132px] xl:text-[150px] leading-[.92]">
                         <span class="sr-only">{{ $headline }}</span>
                         <span aria-hidden="true">
                         @foreach($words as $wi => $w)
@@ -40,7 +40,7 @@
                     @if($trio->count())
                     <div class="lg:hidden mt-10 mb-10 grid grid-cols-2 gap-4 max-w-md">
                         @foreach($trio->take(2) as $j => $hp)
-                            <a href="{{ route('product', $hp) }}" class="block bg-white border-2 border-white shadow-[5px_5px_0_0_#E3212F] {{ $j ? 'rotate-3 translate-y-4' : '-rotate-3' }}">
+                            <a href="{{ route('product', $hp) }}" class="block bg-white border-2 border-white shadow-[5px_5px_0_0_#DA1A21] {{ $j ? 'rotate-3 translate-y-4' : '-rotate-3' }}">
                                 <div class="aspect-[4/5] overflow-hidden"><img src="{{ $hp->imageUrl() }}" alt="{{ $hp->name }}" class="h-full w-full object-cover"></div>
                                 <div class="bg-white text-ink px-2 py-1.5 border-t-2 border-ink font-mono text-[10px] font-bold">{{ tl($hp->price) }}</div>
                             </a>
@@ -52,7 +52,7 @@
                 <div class="hidden lg:block lg:col-span-5 relative h-[580px]">
                     @foreach($trio as $j => $hp)
                         @php($pos = [['left-[6%] top-[4%] w-[62%] -rotate-[5deg] z-[3]'], ['right-0 top-[22%] w-[52%] rotate-[6deg] z-[2]'], ['left-[22%] bottom-0 w-[46%] rotate-[-2deg] z-[4]']][$j][0])
-                        <a href="{{ route('product', $hp) }}" class="group absolute {{ $pos }} block bg-white border-2 border-white shadow-[8px_8px_0_0_#E3212F] hover:rotate-0 hover:z-10 transition duration-300">
+                        <a href="{{ route('product', $hp) }}" class="group absolute {{ $pos }} block bg-white border-2 border-white shadow-[8px_8px_0_0_#DA1A21] hover:rotate-0 hover:z-10 transition duration-300">
                             <div class="aspect-[4/5] overflow-hidden"><img src="{{ $hp->imageUrl() }}" alt="{{ $hp->name }}" class="h-full w-full object-cover"></div>
                             <div class="bg-white text-ink px-3 py-2 flex items-center justify-between gap-2 border-t-2 border-ink">
                                 <span class="text-[11px] font-bold uppercase truncate">{{ $hp->name }}</span>
@@ -60,8 +60,8 @@
                             </div>
                         </a>
                     @endforeach
-                    <span class="absolute right-[4%] top-0 z-[5] grid place-items-center h-28 w-28 rounded-full bg-asit text-ink font-display text-2xl uppercase leading-[.9] text-center rotate-12 border-2 border-ink">Herkes<br>için</span>
-                    <span class="absolute left-0 bottom-[16%] z-[5] sticker bg-kirmizi text-white border-white shadow-none -rotate-6">65 · Van</span>
+                    <span class="absolute right-[4%] top-0 z-[5] grid place-items-center h-28 w-28 rounded-full bg-kirmizi text-white font-display text-2xl uppercase leading-[.9] text-center rotate-12 border-2 border-white">1982'den<br>beri</span>
+                    <span class="absolute left-0 bottom-[16%] z-[5] sticker bg-kirmizi text-white border-white shadow-none -rotate-6">Resmî mağaza</span>
                 </div>
                 @endif
             </div>
@@ -85,11 +85,11 @@
 </section>
 
 {{-- Kayan slogan bandı --}}
-<section class="bg-asit text-ink border-b-2 border-ink overflow-hidden" aria-hidden="true">
+<section class="bg-kirmizi text-white border-b-2 border-ink overflow-hidden" aria-hidden="true">
     <div class="marquee-track py-3 font-display text-2xl sm:text-3xl uppercase" style="animation-direction: reverse">
         @for($r = 0; $r < 2; $r++)
             <div class="flex shrink-0 items-center">
-                @foreach(['Oversize kesim', 'Unisex beden', 'XS – XXL', 'Van\'dan sokağa', 'Taraftar olan da, olmayan da', 'Özgün baskı'] as $w)<span class="px-6 whitespace-nowrap">{{ $w }}</span><span class="text-kirmizi">✦</span>@endforeach
+                @foreach(['Vanspor', 'Kırmızı siyah', '1982\'den beri', 'Tribünden sokağa', 'Unisex beden', 'XS – XXL'] as $w)<span class="px-6 whitespace-nowrap">{{ $w }}</span><span class="text-ink">✦</span>@endforeach
             </div>
         @endfor
     </div>
@@ -98,7 +98,7 @@
 {{-- Güven bandı --}}
 <section class="bg-white border-b-2 border-ink">
     <div class="container-x grid grid-cols-2 lg:grid-cols-4">
-        @foreach([['truck', tl(setting('free_shipping_limit')).' üzeri kargo bedava', 'Örnek kampanya'], ['shield', 'Kart bilgisi istenmez', 'Demo sipariş sistemi'], ['refresh', '14 gün iade', 'Temsilî politika'], ['heart', 'Özgün tasarımlar', 'Van\'dan ilham']] as [$ic, $t, $s])
+        @foreach([['truck', tl(setting('free_shipping_limit')).' üzeri kargo bedava', 'Örnek kampanya'], ['shield', 'Kart bilgisi istenmez', 'Demo sipariş sistemi'], ['refresh', '14 gün iade', 'Temsilî politika'], ['heart', 'Kulüp tasarımları', 'Kırmızı-siyah ruh']] as [$ic, $t, $s])
             <div class="flex items-center gap-3 py-5 px-3 lg:px-6 {{ $loop->index % 2 ? 'border-l-2 border-ink' : '' }} {{ $loop->index === 2 ? 'lg:border-l-2 lg:border-ink' : '' }} {{ $loop->index > 1 ? 'border-t-2 lg:border-t-0 border-ink' : '' }}">
                 <span class="shrink-0 h-10 w-10 grid place-items-center bg-ink text-asit">@include('partials.icon', ['name' => $ic, 'class' => 'h-5 w-5'])</span>
                 <div><p class="text-xs sm:text-sm font-bold uppercase leading-tight">{{ $t }}</p><p class="font-mono text-[10px] uppercase tracking-[.06em] text-tas-500 mt-0.5">{{ $s }}</p></div>
@@ -109,7 +109,7 @@
 
 {{-- 4. Seriler --}}
 <section class="container-x pt-20 lg:pt-28">
-    @include('partials.section-head', ['eyebrow' => 'Seriler', 'title' => 'Şehirden çıkan seriler', 'link' => route('shop'), 'linkText' => 'Tüm ürünler'])
+    @include('partials.section-head', ['eyebrow' => 'Vanspor serileri', 'title' => 'Tribünden çıkan seriler', 'link' => route('shop'), 'linkText' => 'Tüm ürünler'])
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 lg:h-[700px]">
         @foreach($collections->take(5) as $i => $col)
             <a href="{{ route('collection', $col) }}" class="group relative overflow-hidden bg-ink text-white border-2 border-ink hover:shadow-hard-red transition {{ $i === 0 ? 'sm:col-span-2 lg:row-span-2 min-h-[440px]' : 'min-h-[300px]' }}">
@@ -144,7 +144,7 @@
 
 {{-- 5. Çok satanlar --}}
 <section class="container-x pt-20 lg:pt-24">
-    @include('partials.section-head', ['eyebrow' => 'Sokağın seçimi', 'title' => 'Çok satanlar', 'link' => route('shop', ['sirala' => 'populer'])])
+    @include('partials.section-head', ['eyebrow' => 'Taraftarın seçimi', 'title' => 'Çok satanlar', 'link' => route('shop', ['sirala' => 'populer'])])
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 lg:gap-x-6">
         @foreach($bestsellers as $product)
             @include('partials.product-card')
@@ -158,8 +158,8 @@
         <div class="flex items-end justify-between gap-6 mb-8">
             <div><p class="eyebrow text-kirmizi">// Taze baskı</p><h2 class="h-display text-5xl sm:text-6xl lg:text-7xl mt-2">Yeni drop</h2></div>
             <div class="flex gap-2">
-                <button type="button" @click="$refs.rail.scrollBy({ left: -$refs.rail.clientWidth * .8, behavior: 'smooth' })" class="h-11 w-11 grid place-items-center border-2 border-ink bg-white hover:bg-asit" aria-label="Geri"><span class="rotate-180">@include('partials.icon', ['name' => 'chev', 'class' => 'h-4 w-4'])</span></button>
-                <button type="button" @click="$refs.rail.scrollBy({ left: $refs.rail.clientWidth * .8, behavior: 'smooth' })" class="h-11 w-11 grid place-items-center border-2 border-ink bg-white hover:bg-asit" aria-label="İleri">@include('partials.icon', ['name' => 'chev', 'class' => 'h-4 w-4'])</button>
+                <button type="button" @click="$refs.rail.scrollBy({ left: -$refs.rail.clientWidth * .8, behavior: 'smooth' })" class="h-11 w-11 grid place-items-center border-2 border-ink bg-white hover:bg-ink hover:text-white" aria-label="Geri"><span class="rotate-180">@include('partials.icon', ['name' => 'chev', 'class' => 'h-4 w-4'])</span></button>
+                <button type="button" @click="$refs.rail.scrollBy({ left: $refs.rail.clientWidth * .8, behavior: 'smooth' })" class="h-11 w-11 grid place-items-center border-2 border-ink bg-white hover:bg-ink hover:text-white" aria-label="İleri">@include('partials.icon', ['name' => 'chev', 'class' => 'h-4 w-4'])</button>
             </div>
         </div>
     </div>
@@ -180,14 +180,14 @@
             <p class="mt-6 text-white/70 text-lg max-w-md">{{ $special->description }}</p>
             <dl class="mt-10 grid grid-cols-3 border-2 border-white/25 max-w-md">
                 <div class="p-4"><dt class="eyebrow text-white/50">Tasarım</dt><dd class="font-display text-4xl mt-1 text-asit">%100</dd><dd class="font-mono text-[10px] text-white/60">özgün</dd></div>
-                <div class="p-4 border-l-2 border-white/25"><dt class="eyebrow text-white/50">Plaka</dt><dd class="font-display text-4xl mt-1 text-asit">65</dd><dd class="font-mono text-[10px] text-white/60">imza motif</dd></div>
+                <div class="p-4 border-l-2 border-white/25"><dt class="eyebrow text-white/50">Kuruluş</dt><dd class="font-display text-4xl mt-1 text-kirmizi">1982</dd><dd class="font-mono text-[10px] text-white/60">imza yıl</dd></div>
                 <div class="p-4 border-l-2 border-white/25"><dt class="eyebrow text-white/50">Üretim</dt><dd class="font-display text-4xl mt-1 text-asit">Az</dd><dd class="font-mono text-[10px] text-white/60">planlanan</dd></div>
             </dl>
             <a href="{{ route('collection', $special) }}" class="btn-acid border-asit hover:shadow-hard-red mt-10 self-start">Seriyi gör @include('partials.icon', ['name' => 'arrow', 'class' => 'h-4 w-4'])</a>
         </div>
         <div class="lg:col-span-7 grid grid-cols-2 gap-4">
             @foreach($special->products as $p)
-                <a href="{{ route('product', $p) }}" class="group relative block overflow-hidden aspect-[4/5] bg-ink-800 border-2 border-white/80 hover:shadow-[6px_6px_0_0_#D7FF3D] transition {{ $loop->odd ? 'lg:-rotate-1' : 'lg:rotate-1 lg:translate-y-8' }}">
+                <a href="{{ route('product', $p) }}" class="group relative block overflow-hidden aspect-[4/5] bg-ink-800 border-2 border-white/80 hover:shadow-[6px_6px_0_0_#DA1A21] transition {{ $loop->odd ? 'lg:-rotate-1' : 'lg:rotate-1 lg:translate-y-8' }}">
                     <img src="{{ $p->imageUrl() }}" alt="{{ $p->name }}" loading="lazy" class="h-full w-full object-cover group-hover:scale-[1.03] transition duration-500">
                     <div class="absolute inset-x-0 bottom-0 p-3 bg-ink border-t-2 border-white/80 flex justify-between gap-2">
                         <p class="text-xs font-bold uppercase truncate">{{ $p->name }}</p><p class="font-mono text-xs text-asit shrink-0">{{ tl($p->price) }}</p>
@@ -204,12 +204,12 @@
     <div class="grid lg:grid-cols-12 gap-10 items-end">
         <div class="lg:col-span-7">
             <p class="eyebrow text-kirmizi">// Manifesto</p>
-            <h2 class="h-display text-6xl sm:text-7xl lg:text-[104px] mt-3">Bu sokak<br><span class="text-outline">herkesin.</span><br><span class="bg-asit px-2 -ml-2 inline-block -rotate-1 border-2 border-ink">Bu şehir bizim.</span></h2>
+            <h2 class="h-display text-6xl sm:text-7xl lg:text-[104px] mt-3">Bu renkler<br><span class="text-outline">herkesin.</span><br><span class="bg-kirmizi text-white px-2 -ml-2 inline-block -rotate-1 border-2 border-ink">Bu takım bizim.</span></h2>
         </div>
-        <p class="lg:col-span-4 lg:col-start-9 text-tas-700 text-lg leading-relaxed">Tribündeki taraftar da, okula giden öğrenci de, gurbetteki Vanlı da, şehri ilk kez gören de bu sokağın parçası. Göl, kale, tribün ve kedi: Vanspor Store tasarımları şehrin ruhunu herkesin giyebileceği rahat kesimlere taşır.</p>
+        <p class="lg:col-span-4 lg:col-start-9 text-tas-700 text-lg leading-relaxed">Tribündeki taraftar da, okula giden öğrenci de, gurbetteki Vansporlu da bu renklerin parçası. Vanspor resmî mağazası; göl, kale, tribün ve Van kedisi gibi şehrin simgelerini kulübün kırmızı-siyahıyla buluşturup herkesin giyebileceği rahat kesimlere taşır.</p>
     </div>
     <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        @foreach([['01', 'Göl', 'Dalga ve gün batımı. Türkiye\'nin en büyük gölünden grafikler.', 'gol-serisi', 'bg-white'], ['02', 'Kale', 'Surların silüeti; binlerce yıllık hafıza sokakta.', 'tarihi-van', 'bg-asit'], ['03', 'Tribün', 'Meşale, atkı, tezahürat. Maç günü enerjisi her gün.', 'tribun-kulturu', 'bg-kirmizi text-white'], ['04', 'Kedi', 'Bir göz mavi, bir göz kehribar. Şehrin en tatlı elçisi.', 'van-kedisi', 'bg-ink text-white']] as [$n, $t, $d, $slug, $tone])
+        @foreach([['01', 'Göl', 'Dalga ve gün batımı. Türkiye\'nin en büyük gölünden grafikler.', 'gol-serisi', 'bg-white'], ['02', 'Kale', 'Surların silüeti; binlerce yıllık hafıza sokakta.', 'tarihi-van', 'bg-ink text-white'], ['03', 'Tribün', 'Meşale, atkı, tezahürat. Maç günü enerjisi her gün.', 'tribun-kulturu', 'bg-kirmizi text-white'], ['04', 'Kedi', 'Bir göz mavi, bir göz kehribar. Şehrin en tatlı elçisi.', 'van-kedisi', 'bg-ink text-white']] as [$n, $t, $d, $slug, $tone])
             <a href="{{ route('collection', $slug) }}" class="group {{ $tone }} border-2 border-ink p-7 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-hard transition {{ $loop->even ? 'lg:translate-y-6' : '' }}">
                 <span class="font-mono text-xs font-bold">{{ $n }} /</span>
                 <h3 class="h-display text-5xl mt-10">{{ $t }}</h3>
@@ -226,7 +226,7 @@
     <div class="relative bg-kirmizi text-white grid lg:grid-cols-2 border-2 border-ink shadow-hard">
         <div class="p-8 sm:p-12 lg:p-16 flex flex-col justify-center relative z-10">
             <span class="sticker bg-white text-ink self-start -rotate-2">Örnek kampanya</span>
-            <h2 class="h-display text-6xl sm:text-7xl lg:text-8xl mt-6">Gurbetteki<br>Vanlıya<br><span class="text-ink">memleket</span><br>kutusu.</h2>
+            <h2 class="h-display text-6xl sm:text-7xl lg:text-8xl mt-6">Gurbetteki<br>Vansporluya<br><span class="text-ink">taraftar</span><br>kutusu.</h2>
             <p class="mt-5 text-white/90 max-w-md">Atkı, kupa, sticker ve el yazısı notunla hazırlanan kutu kapına gelsin. Demo kampanya: kutularda ücretsiz kargo ve hediye kartpostal.</p>
             <div class="mt-8 flex flex-wrap gap-3">
                 <a href="{{ route('shop', ['kategori' => 'memleket-kutusu']) }}" class="btn-primary">Kutuları incele</a>
@@ -244,10 +244,10 @@
 
 {{-- 10. E-posta bülteni --}}
 <section class="container-x pt-24 lg:pt-32">
-    <div class="bg-asit border-2 border-ink p-8 sm:p-12 lg:p-16 grid lg:grid-cols-2 gap-10 items-center">
+    <div class="bg-kirmizi text-white border-2 border-ink shadow-hard p-8 sm:p-12 lg:p-16 grid lg:grid-cols-2 gap-10 items-center">
         <div>
-            <p class="eyebrow">// Drop listesi</p>
-            <h2 class="h-display text-6xl lg:text-7xl mt-3">Yeni drop çıkınca<br>ilk sen duy.</h2>
+            <p class="eyebrow text-white/80">// Taraftar listesi</p>
+            <h2 class="h-display text-6xl lg:text-7xl mt-3">Yeni sezon ürünleri<br>ilk sana gelsin.</h2>
         </div>
         <form method="post" action="{{ route('newsletter') }}" class="w-full">
             @csrf
@@ -256,7 +256,7 @@
                 <input id="nl-email" type="email" name="email" required maxlength="160" placeholder="E-posta adresin" class="input h-14 flex-1">
                 <button class="btn-primary h-14 px-8">Listeye gir</button>
             </div>
-            <p class="mt-3 font-mono text-[11px] text-ink/70">Demo bülten: adresin yalnızca veritabanına kaydedilir, e-posta gönderilmez. İstediğin an yönetim panelinden silinebilir.</p>
+            <p class="mt-3 font-mono text-[11px] text-white/80">Demo bülten: adresin yalnızca veritabanına kaydedilir, e-posta gönderilmez. İstediğin an yönetim panelinden silinebilir.</p>
         </form>
     </div>
 </section>

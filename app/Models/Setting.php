@@ -10,12 +10,12 @@ class Setting extends Model
     protected $fillable = ['key', 'value'];
 
     public const DEFAULTS = [
-        'store_name' => 'VANSPOR STORE',
-        'store_tagline' => 'VAN\'DAN SOKAĞA. HERKES İÇİN.',
-        'hero_slogan' => 'SOKAK HERKESİN.',
+        'store_name' => 'VANSPOR RESMİ MAĞAZA',
+        'store_tagline' => 'VANSPOR\'UN RESMİ MAĞAZASI. KIRMIZI-SİYAH, HER GÜN.',
+        'hero_slogan' => 'KIRMIZI SİYAH SOKAKTA.',
         'logo' => null,
-        'announcement' => 'Demo mağaza · Gerçek satış yapılmaz · 750 TL üzeri kargo bedava (örnek kampanya) · Yeni drop yayında',
-        'contact_email' => 'iletisim@ornek-vansporstore.test',
+        'announcement' => 'Vanspor FK resmî mağaza demosu · Gerçek satış yapılmaz · 750 TL üzeri kargo bedava (örnek kampanya) · 2026-27 sezon koleksiyonu yayında',
+        'contact_email' => 'magaza@ornek-vanspor.test',
         'contact_phone' => '+90 432 000 00 00',
         'contact_address' => 'İskele Cad. No:65, İpekyolu / Van (temsili adres)',
         'instagram' => 'https://instagram.com/',

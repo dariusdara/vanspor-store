@@ -35,7 +35,7 @@ class StoreSeeder extends Seeder
         $colModels = [];
         foreach ($data['collections'] as $i => [$slug, $name, $tagline, $motif, $theme, $featured, $desc]) {
             $hex = ['bordo' => '#7A1428', 'dark' => '#121212', 'red' => '#C8102E', 'light' => '#EFE6D8'][$theme];
-            $image = $img->single("images/collections/$slug.svg", 'poster', $hex, $motif, 'back', 'VAN', mb_strtoupper($name));
+            $image = $img->single("images/collections/$slug.svg", 'poster', $hex, $motif, 'back', 'VANSPOR', mb_strtoupper($name));
             $colModels[$slug] = Collection::updateOrCreate(['slug' => $slug], [
                 'name' => $name, 'tagline' => $tagline, 'description' => $desc, 'image' => $image,
                 'theme' => $theme, 'is_featured' => $featured, 'is_active' => true, 'sort_order' => $i,
@@ -45,14 +45,14 @@ class StoreSeeder extends Seeder
         mt_srand(65);
         foreach ($data['products'] as $row) {
             [$code, $name, $cat, $type, $motif, $colorKeys, $price, $old, $flags, $cols, $short, $back] = $row;
-            $text = $row[12] ?? 'VAN';
+            $text = $row[12] ?? 'VANSPOR';
             $colors = array_map(fn ($k) => $C[$k], $colorKeys);
             [$features, $sizes, $sizeInfo] = $data['typeInfo'][$type];
             $images = $img->forProduct('VS-'.$code, $type, $motif, $colors, $back, $text);
             $first = $colors[0]['name'];
 
             $desc = $short.' '.$data['story'][$motif]."\n\n"
-                .'Bu ürün Vanspor Store demo kataloğu için özgün olarak tasarlanmıştır. Görseller temsilî mockup\'lardır; resmî lisanslı ürün değildir. '
+                .'Bu ürün Vanspor FK resmî mağaza demosu için özgün olarak tasarlanmıştır. Görseller temsilî mockup\'lardır. '
                 .'Renk seçenekleri: '.implode(', ', array_column($colors, 'name')).'.';
 
             $product = Product::updateOrCreate(['code' => 'VS-'.$code], [
@@ -99,9 +99,9 @@ class StoreSeeder extends Seeder
 
         if (! Banner::exists()) {
             $banners = [
-                ['KIŞ 26 · DEMO KOLEKSİYON', 'SOKAK HERKESİN.', 'Van\'dan çıkan, herkese yakışan oversize kesimler. Taraftar olan da, olmayan da.', 'Drop\'u gör', '/magaza', 'lake'],
-                ['TRİBÜN SERİSİ', 'SESİNİ YÜKSELT.', 'Meşale renginde hoodie, atkı ve eşofmanlar. Maç günü de, sıradan bir salı da.', 'Tribün Serisi', '/koleksiyon/tribun-kulturu', 'tribune'],
-                ['TARİHİ VAN', 'SURLARDAN SOKAĞA.', 'Kale, ada ve şehir silüetinden doğan grafikler. Bin yıllık hikâye, bugünün kesimi.', 'Tarihi Van Serisi', '/koleksiyon/tarihi-van', 'castle'],
+                ['2026-27 SEZONU · DEMO KOLEKSİYON', 'KIRMIZI SİYAH SOKAKTA.', 'Vanspor\'un renkleri tribünden sokağa iniyor. Oversize kesimler, kulüp baskıları; taraftar olan da olmayan da giyer.', 'Koleksiyonu gör', '/magaza', 'lake'],
+                ['TRİBÜN SERİSİ', 'SESİNİ YÜKSELT VANSPOR.', 'Kırmızı-siyah hoodie, atkı ve eşofmanlar. Maç günü de, sıradan bir salı da.', 'Tribün Serisi', '/koleksiyon/tribun-kulturu', 'tribune'],
+                ['1982\'DEN BERİ', 'VAN\'IN TAKIMI VANSPOR.', 'Kale, göl ve şehir silüeti kulübün renkleriyle buluştu. Şehrin hikâyesi, takımın formasında.', 'Tarihi Van Serisi', '/koleksiyon/tarihi-van', 'castle'],
             ];
             foreach ($banners as $i => [$eyebrow, $title, $sub, $btn, $url, $scene]) {
                 Banner::create([
