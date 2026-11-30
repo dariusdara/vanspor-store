@@ -18,7 +18,7 @@
             <div class="flex justify-between"><dt class="text-tas-700">Kargo</dt><dd class="font-semibold">{{ $totals['shipping'] > 0 ? tl($totals['shipping']) : 'Ücretsiz' }}</dd></div>
             @if($totals['shipping'] > 0)
                 @php($pct = min(100, $totals['subtotal'] / max(1, $totals['free_limit']) * 100))
-                <div class="pt-1"><div class="h-3 border-2 border-ink bg-white"><div class="h-full bg-asit" style="width: {{ $pct }}%"></div></div><p class="mt-2 text-xs text-tas-500">Ücretsiz kargo için {{ tl($totals['free_limit'] - $totals['subtotal']) }} daha ekle.</p></div>
+                <div class="pt-1"><div class="h-3 border-2 border-ink bg-white"><div class="h-full bg-kirmizi" style="width: {{ $pct }}%"></div></div><p class="mt-2 text-xs text-tas-500">Ücretsiz kargo için {{ tl($totals['free_limit'] - $totals['subtotal']) }} daha ekle.</p></div>
             @endif
             <div class="flex justify-between border-t-2 border-ink pt-4 text-base"><dt class="font-bold uppercase">Toplam</dt><dd class="font-bold text-2xl">{{ tl($totals['total']) }}</dd></div>
         </dl>

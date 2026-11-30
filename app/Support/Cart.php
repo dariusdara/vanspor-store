@@ -83,7 +83,7 @@ class Cart
                 'qty' => $row['qty'],
                 'unit' => (float) $p->price,
                 'total' => (float) $p->price * $row['qty'],
-                'image' => $image ? asset($image) : $p->imageUrl(),
+                'image' => $image ? media($image) : $p->imageUrl(),
             ];
         })->filter()->values();
     }

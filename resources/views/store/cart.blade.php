@@ -35,9 +35,9 @@
                         <form method="post" action="{{ route('cart.update', $l->key) }}" class="col-span-7 sm:col-span-3 flex sm:justify-center" x-data="{ q: {{ $l->qty }} }">
                             @csrf @method('PATCH')
                             <div class="flex items-center border-2 border-ink h-11 bg-white">
-                                <button type="submit" name="qty" :value="q - 1" value="{{ $l->qty - 1 }}" class="h-full w-10 grid place-items-center hover:bg-asit" aria-label="Azalt">@include('partials.icon', ['name' => 'minus', 'class' => 'h-4 w-4'])</button>
+                                <button type="submit" name="qty" :value="q - 1" value="{{ $l->qty - 1 }}" class="h-full w-10 grid place-items-center hover:bg-ink hover:text-white" aria-label="Azalt">@include('partials.icon', ['name' => 'minus', 'class' => 'h-4 w-4'])</button>
                                 <span class="w-10 text-center font-mono font-bold">{{ $l->qty }}</span>
-                                <button type="submit" name="qty" :value="q + 1" value="{{ $l->qty + 1 }}" class="h-full w-10 grid place-items-center hover:bg-asit disabled:opacity-30" @disabled($l->qty >= 10) aria-label="Arttır">@include('partials.icon', ['name' => 'plus', 'class' => 'h-4 w-4'])</button>
+                                <button type="submit" name="qty" :value="q + 1" value="{{ $l->qty + 1 }}" class="h-full w-10 grid place-items-center hover:bg-ink hover:text-white disabled:opacity-30" @disabled($l->qty >= 10) aria-label="Arttır">@include('partials.icon', ['name' => 'plus', 'class' => 'h-4 w-4'])</button>
                             </div>
                         </form>
                         <p class="col-span-5 sm:col-span-3 text-right font-mono font-bold text-lg">{{ tl($l->total) }}</p>

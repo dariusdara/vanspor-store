@@ -11,8 +11,8 @@ class ProductArt
     public const W = 800;
     public const H = 1000;
 
-    public const RED = '#C8102E';
-    public const BORDO = '#7A1428';
+    public const RED = '#D0121B';
+    public const BORDO = '#9E0E16';
     public const BLACK = '#121212';
     public const WHITE = '#F7F5F2';
 
@@ -59,10 +59,10 @@ class ProductArt
         [$r, $g, $b] = $this->rgb($hex);
         $isRed = $r > 110 && $r > $g * 1.8 && $r > $b * 1.6;
         if ($isRed) {
-            return $this->luma($hex) < 0.35 ? '#E8C9A0' : self::BLACK;
+            return self::BLACK;
         }
 
-        return $this->luma($hex) < 0.3 ? self::RED : self::BORDO;
+        return self::RED;
     }
 
     private function rgb(string $hex): array
@@ -142,12 +142,13 @@ SVG;
         $parts = preg_split('/\s+/', trim($backText), 2);
         $top = $this->e($parts[0] ?? '');
         $bottom = $this->e($parts[1] ?? '');
-        $fs = min(120, $width / max(1, mb_strlen($parts[0] ?? 'VAN')) * 1.55);
+        $fs = min(120, $width / max(1, mb_strlen($parts[0] ?? 'VAN')) * 1.2);
+        $fs2 = min(130, $width / max(1, mb_strlen($parts[1] ?? '')) * 1.15);
         $o = '<text x="400" y="'.$cy.'" text-anchor="middle" font-size="'.round($fs).'" font-weight="900" fill="'.$ink.'" letter-spacing="4">'.$top.'</text>';
         if ($bottom !== '') {
-            $o .= '<text x="400" y="'.($cy + 120).'" text-anchor="middle" font-size="130" font-weight="900" fill="none" stroke="'.$accent.'" stroke-width="5">'.$bottom.'</text>';
+            $o .= '<text x="400" y="'.($cy + 120).'" text-anchor="middle" font-size="'.round($fs2).'" font-weight="900" fill="none" stroke="'.$accent.'" stroke-width="5">'.$bottom.'</text>';
         }
-        $o .= '<text x="400" y="'.($cy + 175).'" text-anchor="middle" font-size="18" fill="'.$ink.'" letter-spacing="6" opacity=".85">TARAFTARIN TUTKUSU</text>';
+        $o .= '<text x="400" y="'.($cy + 175).'" text-anchor="middle" font-size="18" fill="'.$ink.'" letter-spacing="6" opacity=".85">VANSPOR FUTBOL KULÜBÜ</text>';
 
         return $o;
     }
@@ -334,7 +335,7 @@ SVG;
         $o .= '<path d="'.$bag.'" fill="url(#kn'.$this->uid.')"/>'.$this->garmentShading($bag);
         if ($view === 'back') {
             $o .= '<text x="400" y="640" text-anchor="middle" font-size="34" fill="'.$ink.'" letter-spacing="6">'.$this->e($backText).'</text>';
-            $o .= '<text x="400" y="680" text-anchor="middle" font-size="14" fill="'.$ink.'" letter-spacing="5" opacity=".8">VANSPOR STORE · DEMO</text>';
+            $o .= '<text x="400" y="680" text-anchor="middle" font-size="14" fill="'.$ink.'" letter-spacing="5" opacity=".8">VANSPOR · RESMİ MAĞAZA</text>';
 
             return [$o, [250, 520, 300, 375]];
         }
@@ -426,7 +427,7 @@ SVG;
         $inner = '<rect x="230" y="170" width="340" height="476" fill="'.$hex.'"/>'
             .$this->place($motif, 400, 380, 300, $ink, $accent, $hex, $text)
             .'<text x="400" y="580" text-anchor="middle" font-size="30" fill="'.$ink.'" letter-spacing="4">'.$this->e($backText).'</text>'
-            .'<text x="400" y="612" text-anchor="middle" font-size="11" fill="'.$ink.'" letter-spacing="5" opacity=".75">VANSPOR STORE · ÖZGÜN BASKI</text>';
+            .'<text x="400" y="612" text-anchor="middle" font-size="11" fill="'.$ink.'" letter-spacing="5" opacity=".75">VANSPOR FK · 1982</text>';
         if ($view === 'back') {
             $o = '<g transform="rotate(-3 400 420)"><rect x="200" y="140" width="400" height="536" fill="#fff"/>'.str_replace(['x="230" y="170" width="340" height="476"'], ['x="220" y="160" width="360" height="496"'], $inner)
                 .'<rect x="360" y="128" width="80" height="26" fill="#f1e5b8" opacity=".85"/></g>';
@@ -479,7 +480,7 @@ SVG;
         $o .= '<rect x="170" y="470" width="460" height="360" fill="'.$kraft.'"/><rect x="170" y="470" width="460" height="22" fill="'.$this->shade($kraft, -0.2).'"/>';
         $o .= '<rect x="250" y="540" width="300" height="230" rx="8" fill="'.$hex.'"/>';
         $o .= $this->place($motif, 400, 625, 140, $ink, $accent, $hex, $text);
-        $o .= '<text x="400" y="742" text-anchor="middle" font-size="24" fill="'.$ink.'" letter-spacing="3">MEMLEKET KUTUSU</text>';
+        $o .= '<text x="400" y="742" text-anchor="middle" font-size="24" fill="'.$ink.'" letter-spacing="3">TARAFTAR KUTUSU</text>';
         $o .= '<rect x="170" y="470" width="460" height="360" fill="url(#sh'.$this->uid.')"/>';
 
         return [$o, [240, 520, 320, 400]];
@@ -500,7 +501,7 @@ SVG;
                     .$this->crenels(120, 150, 80, $ink)
                     .'<rect x="30" y="182" width="16" height="18" fill="'.$ink.'"/><rect x="52" y="172" width="12" height="28" fill="'.$ink.'"/><rect x="250" y="176" width="14" height="24" fill="'.$ink.'"/>'
                     .'<rect x="0" y="202" width="300" height="4" fill="'.$accent.'"/>'
-                    .'<text x="150" y="276" text-anchor="middle" font-size="72" font-weight="900" fill="'.$ink.'" letter-spacing="14">'.$t.'</text>';
+                    .'<text x="150" y="276" text-anchor="middle" font-size="'.$this->fit($t, 72, 14, 280).'" font-weight="900" fill="'.$ink.'" letter-spacing="14">'.$t.'</text>';
 
             case 'lake':
                 $w = '';
@@ -510,7 +511,7 @@ SVG;
                 }
 
                 return '<circle cx="150" cy="110" r="58" fill="'.$accent.'"/><path d="M60 158 L118 104 L150 128 L196 86 L250 158 Z" fill="'.$ink.'" opacity=".9"/>'.$w
-                    .'<text x="150" y="282" text-anchor="middle" font-size="40" font-weight="900" fill="'.$ink.'" letter-spacing="6">'.($text === 'VAN' ? 'VAN GÖLÜ' : $t).'</text>';
+                    .'<text x="150" y="282" text-anchor="middle" font-size="'.$this->fit($t, 40, 6, 280).'" font-weight="900" fill="'.$ink.'" letter-spacing="6">'.$t.'</text>';
 
             case 'castle':
                 return '<path d="M0 230 Q40 200 70 196 L90 150 L120 146 L150 120 L210 124 L240 150 L268 160 Q290 190 300 230 Z" fill="'.$ink.'"/>'
@@ -518,7 +519,7 @@ SVG;
                     .'<rect x="182" y="96" width="12" height="28" fill="'.$ink.'"/><path d="M176 96 h24 l-12 -14 z" fill="'.$accent.'"/>'
                     .'<rect x="0" y="232" width="300" height="5" fill="'.$accent.'"/>'
                     .'<text x="150" y="70" text-anchor="middle" font-size="22" fill="'.$ink.'" letter-spacing="10">TARİHİ</text>'
-                    .'<text x="150" y="290" text-anchor="middle" font-size="46" font-weight="900" fill="'.$ink.'" letter-spacing="10">'.$t.'</text>';
+                    .'<text x="150" y="290" text-anchor="middle" font-size="'.$this->fit($t, 46, 10, 280).'" font-weight="900" fill="'.$ink.'" letter-spacing="10">'.$t.'</text>';
 
             case 'cat':
                 $fur = $this->luma($bg) > 0.8 ? '#ffffff' : '#fbfbf8';
@@ -530,7 +531,7 @@ SVG;
                     .'<ellipse cx="118" cy="148" rx="5" ry="13" fill="#111"/><ellipse cx="182" cy="148" rx="5" ry="13" fill="#111"/>'
                     .'<path d="M142 178 h16 l-8 10 z" fill="#e48d9a"/><path d="M150 188 q-10 14 -22 8 M150 188 q10 14 22 8" stroke="#555" stroke-width="3" fill="none"/>'
                     .'<path d="M100 186 L40 176 M100 194 L42 200 M200 186 L260 176 M200 194 L258 200" stroke="#9a9a9a" stroke-width="2.5"/>'
-                    .'<text x="150" y="286" text-anchor="middle" font-size="34" font-weight="900" fill="'.$ink.'" letter-spacing="5">'.($text === 'VAN' ? 'VAN KEDİSİ' : $t).'</text>';
+                    .'<text x="150" y="286" text-anchor="middle" font-size="'.$this->fit($t, 34, 5, 280).'" font-weight="900" fill="'.$ink.'" letter-spacing="5">'.$t.'</text>';
 
             case 'tribune':
                 $rows = '';
@@ -544,31 +545,31 @@ SVG;
 
                 return '<circle cx="70" cy="80" r="30" fill="'.$accent.'" opacity=".55"/><circle cx="96" cy="60" r="22" fill="'.$accent.'" opacity=".4"/><circle cx="232" cy="74" r="34" fill="'.$accent.'" opacity=".5"/>'
                     .'<path d="M70 110 l4 -36 l6 36 z M232 110 l4 -40 l6 40 z" fill="'.$accent.'"/>'.$rows
-                    .'<text x="150" y="282" text-anchor="middle" font-size="46" font-weight="900" fill="'.$ink.'" letter-spacing="8">'.($text === 'VAN' ? 'TRİBÜN' : $t).'</text>';
+                    .'<text x="150" y="282" text-anchor="middle" font-size="'.$this->fit($t, 46, 8, 280).'" font-weight="900" fill="'.$ink.'" letter-spacing="8">'.$t.'</text>';
 
             case 'plate':
                 return '<rect x="10" y="90" width="280" height="110" rx="14" fill="none" stroke="'.$ink.'" stroke-width="7"/>'
                     .'<rect x="10" y="90" width="44" height="110" rx="10" fill="'.$accent.'"/><text x="32" y="186" text-anchor="middle" font-size="18" fill="#fff">TR</text>'
                     .'<text x="172" y="178" text-anchor="middle" font-size="84" font-weight="900" fill="'.$ink.'" letter-spacing="6">65</text>'
-                    .'<text x="150" y="250" text-anchor="middle" font-size="34" font-weight="900" fill="'.$ink.'" letter-spacing="12">'.$t.'</text>';
+                    .'<text x="150" y="250" text-anchor="middle" font-size="'.$this->fit($t, 34, 12, 280).'" font-weight="900" fill="'.$ink.'" letter-spacing="12">'.$t.'</text>';
 
             case 'ring':
                 return '<defs><path id="r'.$id.'" d="M150 150 m-112 0 a112 112 0 1 1 224 0 a112 112 0 1 1 -224 0"/></defs>'
                     .'<circle cx="150" cy="150" r="140" fill="none" stroke="'.$ink.'" stroke-width="5"/><circle cx="150" cy="150" r="88" fill="'.$accent.'"/>'
-                    .'<text font-size="21" fill="'.$ink.'" letter-spacing="5"><textPath href="#r'.$id.'">ŞEHRİN RUHU · TARAFTARIN TUTKUSU ·</textPath></text>'
-                    .'<text x="150" y="172" text-anchor="middle" font-size="60" font-weight="900" fill="#fff">'.$t.'</text>';
+                    .'<text font-size="21" fill="'.$ink.'" letter-spacing="5"><textPath href="#r'.$id.'">VANSPOR FUTBOL KULÜBÜ · 1982 ·</textPath></text>'
+                    .'<text x="150" y="172" text-anchor="middle" font-size="'.$this->fit($t, 60, 0, 150).'" font-weight="900" fill="#fff">'.$t.'</text>';
 
             case 'tea':
                 return '<path d="M120 40 q-14 20 0 40 t0 40 M160 30 q-14 20 0 40 t0 40" stroke="'.$ink.'" stroke-width="4" fill="none" opacity=".6"/>'
                     .'<path d="M100 110 Q90 160 116 196 Q96 220 104 240 H196 Q204 220 184 196 Q210 160 200 110 Z" fill="none" stroke="'.$ink.'" stroke-width="6"/>'
                     .'<path d="M106 140 Q100 170 120 196 H180 Q200 170 194 140 Z" fill="'.$accent.'"/>'
                     .'<ellipse cx="150" cy="250" rx="80" ry="12" fill="'.$ink.'" opacity=".85"/>'
-                    .'<text x="150" y="294" text-anchor="middle" font-size="30" font-weight="900" fill="'.$ink.'" letter-spacing="4">'.($text === 'VAN' ? 'VAN KAHVALTISI' : $t).'</text>';
+                    .'<text x="150" y="294" text-anchor="middle" font-size="'.$this->fit($t, 30, 4, 280).'" font-weight="900" fill="'.$ink.'" letter-spacing="4">'.$t.'</text>';
 
             case 'mountain':
                 return '<path d="M0 220 L90 90 L130 140 L190 50 L300 220 Z" fill="'.$ink.'"/>'
                     .'<path d="M90 90 L110 118 L98 114 L84 126 L76 110 Z M190 50 L222 98 L204 92 L190 106 L174 94 L166 86 Z" fill="'.$accent.'"/>'
-                    .'<text x="150" y="282" text-anchor="middle" font-size="58" font-weight="900" fill="'.$ink.'" letter-spacing="16">'.($text === 'VAN' ? 'EREK' : $t).'</text>';
+                    .'<text x="150" y="282" text-anchor="middle" font-size="'.$this->fit($t, 58, 16, 280).'" font-weight="900" fill="'.$ink.'" letter-spacing="16">'.$t.'</text>';
 
             case 'island':
                 return '<circle cx="210" cy="90" r="44" fill="'.$accent.'"/>'
@@ -576,7 +577,7 @@ SVG;
                     .'<path d="M136 152 V118 L150 100 L164 118 V152 Z" fill="'.$ink.'"/><path d="M146 100 q4 -16 8 0" fill="'.$ink.'"/>'
                     .'<path d="M196 150 l6 -40 l6 40 M100 160 l5 -26 l5 26" stroke="'.$ink.'" stroke-width="5"/>'
                     .'<path d="M20 218 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="'.$ink.'" stroke-width="4" fill="none"/>'
-                    .'<text x="150" y="282" text-anchor="middle" font-size="44" font-weight="900" fill="'.$ink.'" letter-spacing="8">'.($text === 'VAN' ? 'AKDAMAR' : $t).'</text>';
+                    .'<text x="150" y="282" text-anchor="middle" font-size="'.$this->fit($t, 44, 8, 280).'" font-weight="900" fill="'.$ink.'" letter-spacing="8">'.$t.'</text>';
 
             case 'wave65':
                 $lines = '';
@@ -587,11 +588,11 @@ SVG;
                 return '<defs><clipPath id="c'.$id.'"><text x="150" y="210" text-anchor="middle" font-size="200" font-weight="900">65</text></clipPath></defs>'
                     .'<text x="150" y="210" text-anchor="middle" font-size="200" font-weight="900" fill="'.$ink.'">65</text>'
                     .'<g clip-path="url(#c'.$id.')">'.$lines.'</g>'
-                    .'<text x="150" y="268" text-anchor="middle" font-size="22" fill="'.$ink.'" letter-spacing="5">'.$t.' · GÖL · ŞEHİR</text>';
+                    .'<text x="150" y="268" text-anchor="middle" font-size="'.$this->fit($t.' · 1982', 22, 5, 280).'" fill="'.$ink.'" letter-spacing="5">'.$t.' · 1982</text>';
 
             case 'heart':
                 return '<path d="M150 250 C40 170 30 90 92 70 C126 60 146 84 150 104 C154 84 174 60 208 70 C270 90 260 170 150 250 Z" fill="'.$accent.'"/>'
-                    .'<text x="150" y="168" text-anchor="middle" font-size="58" font-weight="900" fill="#fff">'.$t.'</text>'
+                    .'<text x="150" y="168" text-anchor="middle" font-size="'.$this->fit($t, 58, 0, 150).'" font-weight="900" fill="#fff">'.$t.'</text>'
                     .'<text x="150" y="292" text-anchor="middle" font-size="24" fill="'.$ink.'" letter-spacing="6">KALBİM BURADA</text>';
 
             case 'retro':
@@ -604,21 +605,31 @@ SVG;
                 return '<clipPath id="c'.$id.'"><rect x="10" y="20" width="280" height="150"/></clipPath><g clip-path="url(#c'.$id.')">'.$rays.'</g>'
                     .'<rect x="10" y="150" width="280" height="80" rx="8" fill="'.$ink.'"/>'
                     .'<text x="150" y="206" text-anchor="middle" font-size="46" font-weight="900" fill="'.$accent.'" letter-spacing="6">RETRO</text>'
-                    .'<text x="150" y="272" text-anchor="middle" font-size="22" fill="'.$ink.'" letter-spacing="6">'.$t.' TRİBÜN KÜLTÜRÜ</text>';
+                    .'<text x="150" y="272" text-anchor="middle" font-size="'.$this->fit($t.' TRİBÜN KÜLTÜRÜ', 22, 6, 280).'" fill="'.$ink.'" letter-spacing="6">'.$t.' TRİBÜN KÜLTÜRÜ</text>';
 
             case 'stripes':
                 return '<clipPath id="c'.$id.'"><circle cx="150" cy="140" r="120"/></clipPath><g clip-path="url(#c'.$id.')">'
                     .'<path d="M-20 260 L200 -20 H260 L40 260 Z" fill="'.$accent.'"/><path d="M60 260 L280 -20 H320 L100 260 Z" fill="'.$ink.'"/><path d="M-80 260 L140 -20 H160 L-60 260 Z" fill="'.$ink.'" opacity=".6"/></g>'
                     .'<circle cx="150" cy="140" r="120" fill="none" stroke="'.$ink.'" stroke-width="5"/>'
-                    .'<text x="150" y="292" text-anchor="middle" font-size="36" font-weight="900" fill="'.$ink.'" letter-spacing="10">'.$t.' 65</text>';
+                    .'<text x="150" y="292" text-anchor="middle" font-size="'.$this->fit($t.' 1982', 36, 10, 280).'" font-weight="900" fill="'.$ink.'" letter-spacing="10">'.$t.' 1982</text>';
 
             case 'type':
             default:
-                return '<text x="150" y="120" text-anchor="middle" font-size="110" font-weight="900" fill="'.$ink.'" letter-spacing="6">'.$t.'</text>'
-                    .'<text x="150" y="220" text-anchor="middle" font-size="110" font-weight="900" fill="none" stroke="'.$accent.'" stroke-width="4" letter-spacing="6">'.$t.'</text>'
+                [$t1, $t2] = $text === 'VANSPOR' ? ['VAN', 'SPOR'] : [$t, $t];
+
+                return '<text x="150" y="120" text-anchor="middle" font-size="'.$this->fit($t1, 110, 6, 280).'" font-weight="900" fill="'.$ink.'" letter-spacing="6">'.$t1.'</text>'
+                    .'<text x="150" y="220" text-anchor="middle" font-size="'.$this->fit($t2, 110, 6, 280).'" font-weight="900" fill="none" stroke="'.$accent.'" stroke-width="4" letter-spacing="6">'.$t2.'</text>'
                     .'<rect x="30" y="240" width="240" height="4" fill="'.$accent.'"/>'
-                    .'<text x="150" y="276" text-anchor="middle" font-size="19" fill="'.$ink.'" letter-spacing="6">TARAFTARIN TUTKUSU</text>';
+                    .'<text x="150" y="276" text-anchor="middle" font-size="15" fill="'.$ink.'" letter-spacing="3">FUTBOL KULÜBÜ · 1982</text>';
         }
+    }
+
+    /** Metni verilen genişliğe sığdıran yazı boyutu (yaklaşık, kalın yazı için). */
+    private function fit(string $str, float $base, float $ls, float $max): int
+    {
+        $n = max(1, mb_strlen(html_entity_decode($str)));
+
+        return (int) floor(min($base, ($max / $n - $ls) / 0.84));
     }
 
     private function crenels(float $x, float $y, float $w, string $ink): string

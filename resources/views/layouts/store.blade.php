@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@hasSection('title')@yield('title') · @endif{{ setting('store_name') }}</title>
-    <meta name="description" content="@yield('description', setting('store_tagline').' Van temalı özgün taraftar ürünleri – demo mağaza.')">
+    <meta name="description" content="@yield('description', setting('store_tagline').' Vanspor FK resmî mağaza demosu: kırmızı-siyah taraftar ürünleri.')">
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#0E0E0E">
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
@@ -22,7 +22,7 @@
         <div class="marquee-track h-9 items-center font-mono text-[11px] font-bold uppercase tracking-[.12em]" aria-hidden="true">
             @for($r = 0; $r < 2; $r++)
                 <div class="flex shrink-0 items-center">
-                    @foreach(array_merge(array_map('trim', explode('·', setting('announcement'))), ['Van\'dan sokağa', 'Herkes için']) as $an)
+                    @foreach(array_merge(array_map('trim', explode('·', setting('announcement'))), ['Kırmızı-siyah', '1982\'den beri']) as $an)
                         <span class="px-5 whitespace-nowrap">{{ $an }}</span><span class="text-white">✦</span>
                     @endforeach
                 </div>
@@ -46,7 +46,7 @@
                     <div x-cloak x-show="o" x-transition.opacity class="absolute left-1/2 -translate-x-1/2 top-full pt-4 w-64">
                         <div class="bg-white border-2 border-ink shadow-hard p-2">
                             @foreach(\App\Models\Collection::active()->get() as $navCol)
-                                <a href="{{ route('collection', $navCol) }}" class="block px-3 py-2.5 normal-case tracking-normal font-sans text-sm hover:bg-asit">
+                                <a href="{{ route('collection', $navCol) }}" class="block px-3 py-2.5 normal-case tracking-normal font-sans text-sm hover:bg-ink hover:text-white">
                                     <span class="font-semibold">{{ $navCol->name }}</span>
                                     <span class="block text-xs font-normal text-tas-500">{{ $navCol->tagline }}</span>
                                 </a>
@@ -106,7 +106,7 @@
                 <a href="{{ route('cart.index') }}" class="flex items-center justify-between py-3.5 border-b border-tas-200 font-display uppercase text-2xl">Sepetim ({{ \App\Support\Cart::count() }}) @include('partials.icon', ['name' => 'chev', 'class' => 'h-4 w-4'])</a>
                 <a href="{{ route('about') }}" class="block py-3.5 text-sm text-tas-700">Demo hakkında</a>
             </nav>
-            <div class="p-4 bg-ink text-white font-mono text-[11px] leading-relaxed">Bu bir <strong>demo mağazadır</strong>. Gerçek ödeme alınmaz, ürünler resmî lisanslı değildir.</div>
+            <div class="p-4 bg-ink text-white font-mono text-[11px] leading-relaxed">Bu, Vanspor FK için hazırlanmış resmî mağaza önerisinin <strong>demosudur</strong>. Gerçek ödeme alınmaz.</div>
         </aside>
     </div>
 
@@ -122,19 +122,19 @@
             <div class="marquee-track py-3 font-display text-3xl uppercase">
                 @for($r = 0; $r < 2; $r++)
                     <div class="flex shrink-0 items-center">
-                        @foreach(['Herkes için', 'Van\'dan sokağa', '65', 'Sokak herkesin', 'Özgün tasarım'] as $w)<span class="px-6 whitespace-nowrap">{{ $w }}</span><span class="text-ink">✦</span>@endforeach
+                        @foreach(['Vanspor', 'Kırmızı siyah', '1982', 'Tribünden sokağa', 'Resmî mağaza'] as $w)<span class="px-6 whitespace-nowrap">{{ $w }}</span><span class="text-ink">✦</span>@endforeach
                     </div>
                 @endfor
             </div>
         </div>
         <div class="container-x py-16 grid gap-12 lg:grid-cols-12">
             <div class="lg:col-span-4">
-                <p class="eyebrow text-asit">// Manifesto</p>
+                <p class="eyebrow text-kirmizi">// Vanspor FK · 1982</p>
                 <p class="mt-4 font-display uppercase text-4xl leading-[.95] max-w-xs">{{ setting('store_tagline') }}</p>
                 <div class="mt-6 flex gap-2">
                     @foreach(['instagram' => 'insta', 'x' => 'xlogo', 'youtube' => 'yt', 'tiktok' => 'tiktok'] as $k => $ic)
                         @if(setting($k))
-                            <a href="{{ setting($k) }}" target="_blank" rel="noopener nofollow" class="h-10 w-10 grid place-items-center border-2 border-white/30 hover:bg-asit hover:text-ink hover:border-asit transition" aria-label="{{ ucfirst($k) }}">@include('partials.icon', ['name' => $ic, 'class' => 'h-4 w-4'])</a>
+                            <a href="{{ setting($k) }}" target="_blank" rel="noopener nofollow" class="h-10 w-10 grid place-items-center border-2 border-white/30 hover:bg-kirmizi hover:border-kirmizi transition" aria-label="{{ ucfirst($k) }}">@include('partials.icon', ['name' => $ic, 'class' => 'h-4 w-4'])</a>
                         @endif
                     @endforeach
                 </div>
@@ -142,17 +142,17 @@
             <div class="lg:col-span-2">
                 <h3 class="eyebrow text-white/50">Alışveriş</h3>
                 <ul class="mt-4 space-y-2.5 text-sm text-white/80">
-                    <li><a class="hover:text-asit" href="{{ route('shop', ['sirala' => 'yeni']) }}">Yeni Drop</a></li>
-                    <li><a class="hover:text-asit" href="{{ route('shop', ['sirala' => 'populer']) }}">Çok Satanlar</a></li>
-                    <li><a class="hover:text-asit" href="{{ route('shop', ['kategori' => 'ozel-koleksiyon']) }}">Özel Koleksiyon</a></li>
-                    <li><a class="hover:text-asit" href="{{ route('shop', ['kategori' => 'memleket-kutusu']) }}">Memleket Kutusu</a></li>
+                    <li><a class="hover:text-kirmizi" href="{{ route('shop', ['sirala' => 'yeni']) }}">Yeni Drop</a></li>
+                    <li><a class="hover:text-kirmizi" href="{{ route('shop', ['sirala' => 'populer']) }}">Çok Satanlar</a></li>
+                    <li><a class="hover:text-kirmizi" href="{{ route('shop', ['kategori' => 'ozel-koleksiyon']) }}">Özel Koleksiyon</a></li>
+                    <li><a class="hover:text-kirmizi" href="{{ route('shop', ['kategori' => 'memleket-kutusu']) }}">Taraftar Kutusu</a></li>
                 </ul>
             </div>
             <div class="lg:col-span-2">
                 <h3 class="eyebrow text-white/50">Seriler</h3>
                 <ul class="mt-4 space-y-2.5 text-sm text-white/80">
                     @foreach(\App\Models\Collection::active()->limit(5)->get() as $fc)
-                        <li><a class="hover:text-asit" href="{{ route('collection', $fc) }}">{{ $fc->name }}</a></li>
+                        <li><a class="hover:text-kirmizi" href="{{ route('collection', $fc) }}">{{ $fc->name }}</a></li>
                     @endforeach
                 </ul>
             </div>
@@ -174,7 +174,7 @@
         </div>
         <div class="border-t border-white/15">
             <div class="container-x py-6 flex flex-col md:flex-row gap-3 md:items-center md:justify-between font-mono text-[11px] text-white/50">
-                <p>© {{ date('Y') }} {{ setting('store_name') }} · Demo sürüm. Bu sitede gerçek satış yapılmaz; ürünler ve görseller temsilîdir, resmî lisanslı ürün değildir.</p>
+                <p>© {{ date('Y') }} {{ setting('store_name') }} · Vanspor FK resmî mağaza önerisi, demo sürüm. Gerçek satış yapılmaz; ürünler ve görseller temsilîdir.</p>
                 <div class="flex gap-5"><a href="{{ route('about') }}" class="hover:text-white">Demo hakkında</a><a href="{{ route('admin.login') }}" class="hover:text-white">Yönetim</a></div>
             </div>
         </div>

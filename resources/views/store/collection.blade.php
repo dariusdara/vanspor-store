@@ -3,7 +3,7 @@
 
 @section('content')
 <section class="relative bg-ink text-white overflow-hidden border-b-2 border-ink">
-    @if($collection->image)<img src="{{ asset($collection->image) }}" alt="" class="absolute inset-0 h-full w-full object-cover opacity-45">@endif
+    @if($collection->image)<img src="{{ media($collection->image) }}" alt="" class="absolute inset-0 h-full w-full object-cover opacity-45">@endif
     <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/10"></div>
     <div class="absolute inset-0 grain opacity-30 pointer-events-none" aria-hidden="true"></div>
     <div class="relative container-x py-20 lg:py-28">

@@ -1,15 +1,11 @@
 <?php
 
-// Vanspor Store demo kataloğu. Tüm tasarımlar özgün ve temsilidir; resmî lisanslı ürün değildir.
+// Vanspor FK resmî mağaza demosu kataloğu. Kulüp renkleri kırmızı-siyah; tüm baskı tasarımları özgün ve temsilidir.
 $C = [
     'siyah' => ['name' => 'Siyah', 'hex' => '#121212'],
     'beyaz' => ['name' => 'Beyaz', 'hex' => '#F7F5F2'],
-    'bordo' => ['name' => 'Bordo', 'hex' => '#7A1428'],
-    'kirmizi' => ['name' => 'Kırmızı', 'hex' => '#C8102E'],
-    'gri' => ['name' => 'Açık Gri', 'hex' => '#B9B9B9'],
-    'antrasit' => ['name' => 'Antrasit', 'hex' => '#3A3A3C'],
+    'kirmizi' => ['name' => 'Kırmızı', 'hex' => '#D0121B'],
     'ekru' => ['name' => 'Ekru', 'hex' => '#E9E1D3'],
-    'krem' => ['name' => 'Krem', 'hex' => '#EFE6D8'],
 ];
 $c = fn (...$k) => array_map(fn ($x) => $C[$x], $k);
 
@@ -29,15 +25,15 @@ $categories = [
     ['poster', 'Poster', 'poster', 'Mat kuşe, duvarına şehir ruhu.'],
     ['rozet', 'Rozet', 'pin', 'Çantana, ceketine, atkına iğneli rozetler.'],
     ['ozel-koleksiyon', 'Özel Koleksiyon', null, 'Sınırlı sayıda üretilecek özel tasarımlar.'],
-    ['memleket-kutusu', 'Memleket Kutusu', 'box', 'Gurbetteki Vanlılara özenle hazırlanmış hediye kutuları.'],
+    ['memleket-kutusu', 'Taraftar Kutusu', 'box', 'Gurbetteki Vansporlulara özenle hazırlanmış taraftar kutuları.'],
 ];
 
 $collections = [
     ['gol-serisi', 'Göl Serisi', 'Dalgaların ritmi, gün batımının rengi.', 'lake', 'bordo', true, 'Van Gölü\'nün sonsuz maviliğini ve kıyıya vuran dalgalarını minimal grafiklerle taşıyan seri.'],
     ['tarihi-van', 'Tarihi Van', 'Surlardan bugüne uzanan hikâye.', 'castle', 'dark', true, 'Van Kalesi, Akdamar ve şehrin binlerce yıllık silüetinden ilham alan tasarımlar.'],
-    ['tribun-kulturu', 'Tribün Kültürü', 'Omuz omuza, ses sese.', 'tribune', 'red', true, 'Meşaleler, atkılar ve tribün sıralarının enerjisini sokağa taşıyan streetwear seçkisi.'],
+    ['tribun-kulturu', 'Tribün Kültürü', 'Kırmızı-siyah, omuz omuza.', 'tribune', 'red', true, 'Kırmızı-siyah meşaleler, atkılar ve Vanspor tribününün enerjisini sokağa taşıyan streetwear seçkisi.'],
     ['van-kedisi', 'Van Kedisi', 'İki göz, tek sevda.', 'cat', 'light', true, 'Şehrin en sevimli simgesi Van kedisinin mavi ve kehribar gözlerinden doğan neşeli seri.'],
-    ['65-serisi', '65 Özel Tasarım Serisi', 'Plakadan doğan imza.', 'wave65', 'dark', true, 'Vanspor Store tasarım ekibinin imzasını taşıyan, numaralı ve sınırlı üretim planlanan özel tasarım koleksiyonu.'],
+    ['65-serisi', 'Vanspor 1982 Serisi', 'Kuruluştan bugüne imza.', 'wave65', 'dark', true, 'Kulübün kuruluş yılı 1982\'ye selam veren, numaralı ve sınırlı üretim planlanan özel tasarım koleksiyonu.'],
     ['memleket', 'Memleket', 'Gurbette bir parça Van.', 'tea', 'light', false, 'Van kahvaltısı, çay bardağı ve memleket özlemi üzerine sıcak tasarımlar.'],
 ];
 
@@ -79,79 +75,79 @@ $typeInfo = [
 
 // [kod, ad, kategori, tip, motif, renkler, fiyat, eski fiyat, bayraklar(f=öne çıkan,n=yeni,b=çok satan), koleksiyonlar, kısa açıklama, sırt yazısı, motif metni]
 $products = [
-    ['TS-001', 'Van Silüet Tişört', 'tisort', 'tshirt', 'silhouette', ['siyah', 'beyaz', 'bordo'], 549, 649, 'fb', ['tarihi-van'], 'Dağlar, kale ve şehir tek çizgide.', 'VAN 65'],
-    ['TS-002', 'Göl Dalgası Tişört', 'tisort', 'tshirt', 'lake', ['beyaz', 'siyah', 'gri'], 549, null, 'b', ['gol-serisi'], 'Van Gölü\'nden bir gün batımı.', 'GÖL 65'],
-    ['TS-003', 'Van Kedisi Tişört', 'tisort', 'tshirt', 'cat', ['beyaz', 'gri', 'siyah'], 579, 699, 'fbn', ['van-kedisi'], 'Mavi ve kehribar gözlü sevimli taraftar.', 'MİYAV 65'],
-    ['TS-004', 'Tribün Ateşi Tişört', 'tisort', 'tshirt', 'tribune', ['siyah', 'kirmizi'], 549, null, 'b', ['tribun-kulturu'], 'Meşaleler yanar, tribün susmaz.', 'TRİBÜN 65'],
-    ['TS-005', '65 Plaka Tişört', 'tisort', 'tshirt', 'plate', ['beyaz', 'siyah', 'bordo'], 499, 599, '', ['65-serisi'], 'Plakandaki gurur göğsünde.', 'VAN 65'],
-    ['TS-006', 'Akdamar Gün Batımı Tişört', 'tisort', 'tshirt', 'island', ['siyah', 'krem'], 579, null, 'n', ['tarihi-van', 'gol-serisi'], 'Ada, güneş ve dalgalar.', 'ADA 65'],
-    ['TS-007', 'Kalbim Van\'da Tişört', 'tisort', 'tshirt', 'heart', ['beyaz', 'gri'], 499, null, '', ['memleket'], 'Sade, net, içten.', 'VAN 65'],
-    ['TS-008', 'Erek Zirvesi Tişört', 'tisort', 'tshirt', 'mountain', ['antrasit', 'beyaz'], 549, null, 'n', ['tarihi-van'], 'Şehrin üzerindeki karlı zirve.', 'EREK 65'],
+    ['TS-001', 'Vanspor Silüet Tişört', 'tisort', 'tshirt', 'silhouette', ['siyah', 'beyaz', 'kirmizi'], 549, 649, 'fb', ['tarihi-van'], 'Dağlar, kale ve şehir tek çizgide.', 'VANSPOR 1982'],
+    ['TS-002', 'Vanspor Göl Dalgası Tişört', 'tisort', 'tshirt', 'lake', ['beyaz', 'siyah'], 549, null, 'b', ['gol-serisi'], 'Van Gölü\'nden bir gün batımı.', 'VANSPOR 65'],
+    ['TS-003', 'Vanspor Van Kedisi Tişört', 'tisort', 'tshirt', 'cat', ['beyaz', 'siyah'], 579, 699, 'fbn', ['van-kedisi'], 'Mavi ve kehribar gözlü sevimli taraftar.', 'VANSPOR 1982'],
+    ['TS-004', 'Vanspor Tribün Ateşi Tişört', 'tisort', 'tshirt', 'tribune', ['siyah', 'kirmizi'], 549, null, 'b', ['tribun-kulturu'], 'Meşaleler yanar, tribün susmaz.', 'VANSPOR 65'],
+    ['TS-005', 'Vanspor 65 Plaka Tişört', 'tisort', 'tshirt', 'plate', ['beyaz', 'siyah', 'kirmizi'], 499, 599, '', ['65-serisi'], 'Plakandaki gurur göğsünde.', 'VANSPOR 1982'],
+    ['TS-006', 'Vanspor Akdamar Tişört', 'tisort', 'tshirt', 'island', ['siyah', 'beyaz'], 579, null, 'n', ['tarihi-van', 'gol-serisi'], 'Ada, güneş ve dalgalar.', 'VANSPOR 65'],
+    ['TS-007', 'Kalbim Vanspor\'da Tişört', 'tisort', 'tshirt', 'heart', ['beyaz', 'siyah'], 499, null, '', ['memleket'], 'Sade, net, içten.', 'VANSPOR 1982'],
+    ['TS-008', 'Vanspor Erek Tişört', 'tisort', 'tshirt', 'mountain', ['siyah', 'beyaz'], 549, null, 'n', ['tarihi-van'], 'Şehrin üzerindeki karlı zirve.', 'VANSPOR 65'],
 
-    ['OS-001', 'Şehrin Ruhu Oversize Tişört', 'oversize-tisort', 'oversize', 'ring', ['siyah', 'beyaz', 'bordo'], 749, 899, 'fbn', ['65-serisi'], 'Dairesel slogan baskı, ağır gramaj.', 'ŞEHRİN RUHU'],
-    ['OS-002', 'Retro Tribün Oversize Tişört', 'oversize-tisort', 'oversize', 'retro', ['krem', 'siyah'], 749, null, 'n', ['tribun-kulturu'], '70\'ler poster estetiği.', 'RETRO 65'],
-    ['OS-003', 'Kale Surları Oversize Tişört', 'oversize-tisort', 'oversize', 'castle', ['antrasit', 'beyaz'], 749, 849, 'b', ['tarihi-van'], 'Surların gölgesinde streetwear.', 'KALE 65'],
-    ['OS-004', '65 Dalga Oversize Tişört', 'oversize-tisort', 'oversize', 'wave65', ['beyaz', 'siyah'], 799, null, 'f', ['65-serisi', 'gol-serisi'], 'Rakamın içinde göl.', 'VAN 65'],
-    ['OS-005', 'Çapraz Atkı Oversize Tişört', 'oversize-tisort', 'oversize', 'stripes', ['bordo', 'gri'], 749, null, '', ['tribun-kulturu'], 'Tribün atkısından ilham.', 'TRİBÜN 65'],
+    ['OS-001', 'Vanspor 1982 Oversize Tişört', 'oversize-tisort', 'oversize', 'ring', ['siyah', 'beyaz', 'kirmizi'], 749, 899, 'fbn', ['65-serisi'], 'Dairesel slogan baskı, ağır gramaj.', 'VANSPOR 1982'],
+    ['OS-002', 'Vanspor Retro Oversize Tişört', 'oversize-tisort', 'oversize', 'retro', ['beyaz', 'siyah'], 749, null, 'n', ['tribun-kulturu'], '70\'ler poster estetiği.', 'VANSPOR 65'],
+    ['OS-003', 'Vanspor Kale Oversize Tişört', 'oversize-tisort', 'oversize', 'castle', ['siyah', 'beyaz'], 749, 849, 'b', ['tarihi-van'], 'Surların gölgesinde streetwear.', 'VANSPOR 1982'],
+    ['OS-004', 'Vanspor 65 Dalga Oversize Tişört', 'oversize-tisort', 'oversize', 'wave65', ['beyaz', 'siyah'], 799, null, 'f', ['65-serisi', 'gol-serisi'], 'Rakamın içinde göl.', 'VANSPOR 65'],
+    ['OS-005', 'Vanspor Çapraz Şerit Oversize Tişört', 'oversize-tisort', 'oversize', 'stripes', ['kirmizi', 'beyaz'], 749, null, '', ['tribun-kulturu'], 'Tribün atkısından ilham.', 'VANSPOR 1982'],
 
-    ['HD-001', 'Van Gölü Hoodie', 'hoodie', 'hoodie', 'lake', ['bordo', 'siyah', 'gri'], 1249, 1499, 'fb', ['gol-serisi'], 'Göl esintisine karşı şardonlu konfor.', 'GÖL 65'],
-    ['HD-002', 'Tribün Gecesi Hoodie', 'hoodie', 'hoodie', 'tribune', ['siyah', 'kirmizi'], 1249, null, 'b', ['tribun-kulturu'], 'Gece maçlarının resmî olmayan üniforması.', 'TRİBÜN 65'],
-    ['HD-003', 'Van Kedisi Hoodie', 'hoodie', 'hoodie', 'cat', ['krem', 'gri', 'siyah'], 1299, null, 'n', ['van-kedisi'], 'Sıcak, yumuşak, sevimli.', 'MİYAV 65'],
-    ['HD-004', 'Tarihi Van Hoodie', 'hoodie', 'hoodie', 'silhouette', ['antrasit', 'bordo'], 1249, 1399, '', ['tarihi-van'], 'Şehrin silüeti göğsünde.', 'VAN 65'],
-    ['HD-005', 'VAN Tipografi Hoodie', 'hoodie', 'hoodie', 'type', ['siyah', 'beyaz', 'kirmizi'], 1199, null, 'f', ['65-serisi'], 'Dolu ve kontur VAN yazısı.', 'VAN 65'],
+    ['HD-001', 'Vanspor Göl Hoodie', 'hoodie', 'hoodie', 'lake', ['kirmizi', 'siyah', 'beyaz'], 1249, 1499, 'fb', ['gol-serisi'], 'Göl esintisine karşı şardonlu konfor.', 'VANSPOR 65'],
+    ['HD-002', 'Vanspor Tribün Gecesi Hoodie', 'hoodie', 'hoodie', 'tribune', ['siyah', 'kirmizi'], 1249, null, 'b', ['tribun-kulturu'], 'Gece maçlarının tribün üniforması.', 'VANSPOR 1982'],
+    ['HD-003', 'Vanspor Van Kedisi Hoodie', 'hoodie', 'hoodie', 'cat', ['beyaz', 'siyah'], 1299, null, 'n', ['van-kedisi'], 'Sıcak, yumuşak, sevimli.', 'VANSPOR 65'],
+    ['HD-004', 'Vanspor Silüet Hoodie', 'hoodie', 'hoodie', 'silhouette', ['siyah', 'kirmizi'], 1249, 1399, '', ['tarihi-van'], 'Şehrin silüeti göğsünde.', 'VANSPOR 1982'],
+    ['HD-005', 'VANSPOR Tipografi Hoodie', 'hoodie', 'hoodie', 'type', ['siyah', 'beyaz', 'kirmizi'], 1199, null, 'f', ['65-serisi'], 'Dolu ve kontur VANSPOR yazısı.', 'VANSPOR 65'],
 
-    ['SW-001', 'Kale Sweatshirt', 'sweatshirt', 'sweatshirt', 'castle', ['kirmizi', 'siyah'], 999, 1149, 'b', ['tarihi-van'], 'Surlardan ilham alan klasik.', 'KALE 65'],
-    ['SW-002', 'Akdamar Sweatshirt', 'sweatshirt', 'sweatshirt', 'island', ['krem', 'bordo'], 999, null, 'n', ['gol-serisi'], 'Adanın sakin ruhu.', 'ADA 65'],
-    ['SW-003', '65 Plaka Sweatshirt', 'sweatshirt', 'sweatshirt', 'plate', ['gri', 'siyah'], 949, null, '', ['65-serisi'], 'Plaka tipografisi, ribanalı yaka.', 'VAN 65'],
-    ['SW-004', 'Van Kahvaltısı Sweatshirt', 'sweatshirt', 'sweatshirt', 'tea', ['beyaz', 'krem'], 999, null, 'n', ['memleket'], 'Sabahın en güzel hâli.', 'ÇAY 65'],
+    ['SW-001', 'Vanspor Kale Sweatshirt', 'sweatshirt', 'sweatshirt', 'castle', ['kirmizi', 'siyah'], 999, 1149, 'b', ['tarihi-van'], 'Surlardan ilham alan klasik.', 'VANSPOR 1982'],
+    ['SW-002', 'Vanspor Akdamar Sweatshirt', 'sweatshirt', 'sweatshirt', 'island', ['beyaz', 'kirmizi'], 999, null, 'n', ['gol-serisi'], 'Adanın sakin ruhu.', 'VANSPOR 65'],
+    ['SW-003', 'Vanspor 65 Plaka Sweatshirt', 'sweatshirt', 'sweatshirt', 'plate', ['beyaz', 'siyah'], 949, null, '', ['65-serisi'], 'Plaka tipografisi, ribanalı yaka.', 'VANSPOR 1982'],
+    ['SW-004', 'Vanspor Kahvaltı Sweatshirt', 'sweatshirt', 'sweatshirt', 'tea', ['beyaz', 'siyah'], 999, null, 'n', ['memleket'], 'Sabahın en güzel hâli.', 'VANSPOR 65'],
 
-    ['AT-001', 'Klasik Tribün Atkısı', 'atki', 'scarf', 'type', ['bordo', 'kirmizi'], 449, 549, 'fb', ['tribun-kulturu'], 'Çift taraflı örme, püsküllü.', 'ŞEHRİN RUHU', 'VAN'],
-    ['AT-002', 'Şehrin Ruhu Atkı', 'atki', 'scarf', 'type', ['siyah', 'bordo'], 449, null, 'b', ['65-serisi'], 'Bir yüzü VAN, bir yüzü slogan.', 'TUTKU', 'ŞEHRİN RUHU'],
-    ['AT-003', 'Göl Mavisi Atkı', 'atki', 'scarf', 'type', ['antrasit', 'beyaz'], 429, null, 'n', ['gol-serisi'], 'Kış maçları için sıcak örgü.', 'VAN GÖLÜ', 'GÖL'],
-    ['AT-004', 'Tribün Bandana Atkı', 'atki', 'scarf', 'type', ['kirmizi', 'siyah'], 399, null, '', ['tribun-kulturu'], 'İnce örgü, hafif.', '65', 'TRİBÜN'],
+    ['AT-001', 'Vanspor Klasik Taraftar Atkısı', 'atki', 'scarf', 'type', ['kirmizi', 'siyah'], 449, 549, 'fb', ['tribun-kulturu'], 'Çift taraflı örme, püsküllü.', 'KIRMIZI SİYAH', 'VANSPOR'],
+    ['AT-002', 'Vanspor 1982 Atkı', 'atki', 'scarf', 'type', ['siyah', 'kirmizi'], 449, null, 'b', ['65-serisi'], 'Bir yüzü VANSPOR, bir yüzü 1982.', '1982', 'VANSPOR'],
+    ['AT-003', 'Vanspor Kış Atkısı', 'atki', 'scarf', 'type', ['siyah', 'beyaz'], 429, null, 'n', ['gol-serisi'], 'Kış maçları için sıcak örgü.', 'TARAFTAR', 'VANSPOR'],
+    ['AT-004', 'Vanspor Tribün Bandana Atkı', 'atki', 'scarf', 'type', ['kirmizi', 'siyah'], 399, null, '', ['tribun-kulturu'], 'İnce örgü, hafif.', '65', 'TRİBÜN'],
 
-    ['SP-001', '65 Nakışlı Kep', 'sapka', 'cap', 'plate', ['siyah', 'bordo', 'beyaz'], 449, null, 'b', ['65-serisi'], 'Ön panelde plaka nakışı.', 'VAN 65'],
-    ['SP-002', 'Van Kedisi Kep', 'sapka', 'cap', 'cat', ['beyaz', 'krem'], 479, 549, 'n', ['van-kedisi'], 'Neşeli nakış, ayarlanabilir.', 'MİYAV'],
-    ['SP-003', 'Dağ Silüeti Kep', 'sapka', 'cap', 'mountain', ['antrasit', 'kirmizi'], 449, null, '', ['tarihi-van'], 'Erek zirvesi nakışı.', 'EREK'],
+    ['SP-001', 'Vanspor 65 Nakışlı Kep', 'sapka', 'cap', 'plate', ['siyah', 'kirmizi', 'beyaz'], 449, null, 'b', ['65-serisi'], 'Ön panelde plaka nakışı.', 'VANSPOR 1982'],
+    ['SP-002', 'Vanspor Van Kedisi Kep', 'sapka', 'cap', 'cat', ['beyaz', 'siyah'], 479, 549, 'n', ['van-kedisi'], 'Neşeli nakış, ayarlanabilir.', 'VANSPOR'],
+    ['SP-003', 'Vanspor Erek Kep', 'sapka', 'cap', 'mountain', ['siyah', 'kirmizi'], 449, null, '', ['tarihi-van'], 'Erek zirvesi nakışı.', 'EREK'],
 
-    ['ES-001', 'Tribün Eşofman Takımı', 'esofman', 'tracksuit', 'type', ['siyah', 'bordo'], 1899, 2199, 'fb', ['tribun-kulturu'], 'Kapüşonlu üst, jogger alt. Tek parça gibi duran takım.', 'VAN 65'],
-    ['ES-002', 'Şehir Eşofman Takımı', 'esofman', 'tracksuit', 'ring', ['antrasit', 'kirmizi'], 1899, null, 'n', ['65-serisi'], 'Günlük kullanıma uygun esnek kumaş.', 'ŞEHRİN RUHU'],
-    ['ES-003', 'Göl Antrenman Takımı', 'esofman', 'tracksuit', 'lake', ['gri', 'siyah'], 1799, null, '', ['gol-serisi'], 'Hafif, nefes alan yapı.', 'GÖL 65'],
+    ['ES-001', 'Vanspor Tribün Eşofman Takımı', 'esofman', 'tracksuit', 'type', ['siyah', 'kirmizi'], 1899, 2199, 'fb', ['tribun-kulturu'], 'Kapüşonlu üst, jogger alt. Tek parça gibi duran takım.', 'VANSPOR 1982'],
+    ['ES-002', 'Vanspor 1982 Eşofman Takımı', 'esofman', 'tracksuit', 'ring', ['siyah', 'kirmizi'], 1899, null, 'n', ['65-serisi'], 'Günlük kullanıma uygun esnek kumaş.', 'VANSPOR 65'],
+    ['ES-003', 'Vanspor Antrenman Takımı', 'esofman', 'tracksuit', 'lake', ['beyaz', 'siyah'], 1799, null, '', ['gol-serisi'], 'Hafif, nefes alan yapı.', 'VANSPOR 1982'],
 
-    ['BC-001', 'Tribün Bez Çanta', 'bez-canta', 'tote', 'tribune', ['ekru', 'siyah'], 279, null, 'b', ['tribun-kulturu'], 'Kalın kanvas, uzun sap.', 'TRİBÜN 65'],
-    ['BC-002', 'Van Kedisi Bez Çanta', 'bez-canta', 'tote', 'cat', ['ekru', 'bordo'], 299, 349, 'n', ['van-kedisi'], 'Pazar alışverişinin yıldızı.', 'MİYAV'],
-    ['BC-003', 'Göl Silüeti Bez Çanta', 'bez-canta', 'tote', 'lake', ['siyah', 'ekru'], 279, null, '', ['gol-serisi'], 'Minimal göl grafiği.', 'GÖL'],
+    ['BC-001', 'Vanspor Tribün Bez Çanta', 'bez-canta', 'tote', 'tribune', ['ekru', 'siyah'], 279, null, 'b', ['tribun-kulturu'], 'Kalın kanvas, uzun sap.', 'VANSPOR TRİBÜN'],
+    ['BC-002', 'Vanspor Van Kedisi Bez Çanta', 'bez-canta', 'tote', 'cat', ['ekru', 'kirmizi'], 299, 349, 'n', ['van-kedisi'], 'Pazar alışverişinin yıldızı.', 'VANSPOR'],
+    ['BC-003', 'Vanspor Göl Bez Çanta', 'bez-canta', 'tote', 'lake', ['siyah', 'ekru'], 279, null, '', ['gol-serisi'], 'Minimal göl grafiği.', 'VANSPOR'],
 
-    ['KP-001', 'Van Kahvaltısı Kupa', 'kupa', 'mug', 'tea', ['beyaz', 'siyah'], 249, null, 'fb', ['memleket'], 'Çay da olur, kahve de.', 'GÜNAYDIN'],
-    ['KP-002', 'Kale Kupa', 'kupa', 'mug', 'castle', ['siyah', 'kirmizi'], 249, 299, '', ['tarihi-van'], 'Masaüstünde tarih.', 'KALE'],
-    ['KP-003', 'Van Kedisi Kupa', 'kupa', 'mug', 'cat', ['beyaz', 'krem'], 269, null, 'n', ['van-kedisi'], 'Her yudumda iki renkli bakış.', 'MİYAV'],
+    ['KP-001', 'Vanspor Kahvaltı Kupa', 'kupa', 'mug', 'tea', ['beyaz', 'siyah'], 249, null, 'fb', ['memleket'], 'Çay da olur, kahve de.', 'GÜNAYDIN'],
+    ['KP-002', 'Vanspor Kale Kupa', 'kupa', 'mug', 'castle', ['siyah', 'kirmizi'], 249, 299, '', ['tarihi-van'], 'Masaüstünde tarih.', 'VANSPOR'],
+    ['KP-003', 'Vanspor Van Kedisi Kupa', 'kupa', 'mug', 'cat', ['beyaz', 'siyah'], 269, null, 'n', ['van-kedisi'], 'Her yudumda iki renkli bakış.', 'VANSPOR'],
 
-    ['AN-001', '65 Dalga Anahtarlık', 'anahtarlik', 'keychain', 'wave65', ['kirmizi', 'siyah'], 129, null, 'b', ['65-serisi'], 'Çift taraflı akrilik.', 'VAN 65'],
-    ['AN-002', 'Van Kedisi Anahtarlık', 'anahtarlik', 'keychain', 'cat', ['beyaz', 'bordo'], 129, 159, 'n', ['van-kedisi'], 'Anahtarlarına sevimli bir eşlikçi.', 'MİYAV'],
-    ['AN-003', 'Kalbim Van\'da Anahtarlık', 'anahtarlik', 'keychain', 'heart', ['beyaz', 'siyah'], 119, null, '', ['memleket'], 'Küçük ama anlamlı.', 'VAN'],
+    ['AN-001', 'Vanspor 65 Anahtarlık', 'anahtarlik', 'keychain', 'wave65', ['kirmizi', 'siyah'], 129, null, 'b', ['65-serisi'], 'Çift taraflı akrilik.', 'VANSPOR 1982'],
+    ['AN-002', 'Vanspor Van Kedisi Anahtarlık', 'anahtarlik', 'keychain', 'cat', ['beyaz', 'kirmizi'], 129, 159, 'n', ['van-kedisi'], 'Anahtarlarına sevimli bir eşlikçi.', 'VANSPOR'],
+    ['AN-003', 'Kalbim Vanspor\'da Anahtarlık', 'anahtarlik', 'keychain', 'heart', ['beyaz', 'siyah'], 119, null, '', ['memleket'], 'Küçük ama anlamlı.', 'VANSPOR'],
 
-    ['TK-001', 'Şehrin Ruhu Telefon Kılıfı', 'telefon-kilifi', 'phonecase', 'ring', ['siyah', 'bordo'], 349, 429, 'b', ['65-serisi'], 'Darbe emici kenar, mat baskı.', 'ŞEHRİN RUHU'],
-    ['TK-002', 'Akdamar Telefon Kılıfı', 'telefon-kilifi', 'phonecase', 'island', ['siyah', 'krem'], 349, null, 'n', ['tarihi-van'], 'Avucunda gün batımı.', 'AKDAMAR'],
-    ['TK-003', 'Tribün Telefon Kılıfı', 'telefon-kilifi', 'phonecase', 'tribune', ['kirmizi', 'siyah'], 349, null, '', ['tribun-kulturu'], 'Maç günü modu.', 'TRİBÜN'],
+    ['TK-001', 'Vanspor 1982 Telefon Kılıfı', 'telefon-kilifi', 'phonecase', 'ring', ['siyah', 'kirmizi'], 349, 429, 'b', ['65-serisi'], 'Darbe emici kenar, mat baskı.', 'VANSPOR'],
+    ['TK-002', 'Vanspor Akdamar Telefon Kılıfı', 'telefon-kilifi', 'phonecase', 'island', ['siyah', 'beyaz'], 349, null, 'n', ['tarihi-van'], 'Avucunda gün batımı.', 'VANSPOR'],
+    ['TK-003', 'Vanspor Tribün Telefon Kılıfı', 'telefon-kilifi', 'phonecase', 'tribune', ['kirmizi', 'siyah'], 349, null, '', ['tribun-kulturu'], 'Maç günü modu.', 'TRİBÜN'],
 
-    ['ST-001', 'Van Sticker Seti', 'sticker', 'sticker', 'heart', ['bordo', 'siyah'], 99, null, 'b', ['memleket'], 'Laptopuna Van dokunuşu.', 'VAN'],
-    ['ST-002', 'Van Kedisi Sticker', 'sticker', 'sticker', 'cat', ['beyaz', 'kirmizi'], 59, null, 'n', ['van-kedisi'], 'Suya dayanıklı vinil.', 'MİYAV'],
-    ['ST-003', 'Retro Tribün Sticker', 'sticker', 'sticker', 'retro', ['siyah', 'krem'], 59, null, '', ['tribun-kulturu'], 'Retro güneş ışınları.', 'RETRO'],
+    ['ST-001', 'Vanspor Sticker Seti', 'sticker', 'sticker', 'heart', ['kirmizi', 'siyah'], 99, null, 'b', ['memleket'], 'Laptopuna kırmızı-siyah dokunuş.', 'VANSPOR'],
+    ['ST-002', 'Vanspor Van Kedisi Sticker', 'sticker', 'sticker', 'cat', ['beyaz', 'kirmizi'], 59, null, 'n', ['van-kedisi'], 'Suya dayanıklı vinil.', 'VANSPOR'],
+    ['ST-003', 'Vanspor Retro Sticker', 'sticker', 'sticker', 'retro', ['siyah', 'beyaz'], 59, null, '', ['tribun-kulturu'], 'Retro güneş ışınları.', 'RETRO'],
 
-    ['PS-001', 'Akdamar Poster', 'poster', 'poster', 'island', ['siyah', 'bordo'], 299, null, 'f', ['tarihi-van', 'gol-serisi'], 'Mat kuşe, iki ebat.', 'AKDAMAR'],
-    ['PS-002', 'Tribün Posteri', 'poster', 'poster', 'tribune', ['kirmizi', 'siyah'], 299, 349, 'b', ['tribun-kulturu'], 'Duvarına maç atmosferi.', 'TRİBÜN 65'],
-    ['PS-003', 'Van Silüet Poster', 'poster', 'poster', 'silhouette', ['bordo', 'krem'], 299, null, 'n', ['tarihi-van'], 'Şehrin çizgisi, salonunda.', 'VAN'],
+    ['PS-001', 'Vanspor Akdamar Poster', 'poster', 'poster', 'island', ['siyah', 'kirmizi'], 299, null, 'f', ['tarihi-van', 'gol-serisi'], 'Mat kuşe, iki ebat.', 'AKDAMAR · 1982'],
+    ['PS-002', 'Vanspor Tribün Posteri', 'poster', 'poster', 'tribune', ['kirmizi', 'siyah'], 299, 349, 'b', ['tribun-kulturu'], 'Duvarına maç atmosferi.', 'VANSPOR TRİBÜN'],
+    ['PS-003', 'Vanspor Silüet Poster', 'poster', 'poster', 'silhouette', ['kirmizi', 'beyaz'], 299, null, 'n', ['tarihi-van'], 'Şehrin çizgisi, salonunda.', 'VAN · 1982'],
 
-    ['RZ-001', 'Retro Tribün Rozet', 'rozet', 'pin', 'retro', ['kirmizi', 'siyah'], 79, null, 'b', ['tribun-kulturu'], 'Atkına, ceketine.', 'RETRO'],
-    ['RZ-002', '65 Plaka Rozet', 'rozet', 'pin', 'plate', ['beyaz', 'bordo'], 79, null, '', ['65-serisi'], 'Parlak laminasyonlu.', '65'],
-    ['RZ-003', 'Van Kedisi Rozet', 'rozet', 'pin', 'cat', ['bordo', 'beyaz'], 89, null, 'n', ['van-kedisi'], 'Sevimli ve dikkat çekici.', 'MİYAV'],
+    ['RZ-001', 'Vanspor Retro Rozet', 'rozet', 'pin', 'retro', ['kirmizi', 'siyah'], 79, null, 'b', ['tribun-kulturu'], 'Atkına, ceketine.', 'RETRO'],
+    ['RZ-002', 'Vanspor 65 Rozet', 'rozet', 'pin', 'plate', ['beyaz', 'kirmizi'], 79, null, '', ['65-serisi'], 'Parlak laminasyonlu.', '65'],
+    ['RZ-003', 'Vanspor Van Kedisi Rozet', 'rozet', 'pin', 'cat', ['kirmizi', 'beyaz'], 89, null, 'n', ['van-kedisi'], 'Sevimli ve dikkat çekici.', 'VANSPOR'],
 
-    ['OK-001', '65 İmza Varsity Hoodie', 'ozel-koleksiyon', 'hoodie', 'wave65', ['siyah', 'bordo'], 1699, 1999, 'fn', ['65-serisi'], 'Sınırlı üretim planlanan imza hoodie.', 'İMZA 65'],
-    ['OK-002', 'Tribün Arşivi Oversize Tişört', 'ozel-koleksiyon', 'oversize', 'tribune', ['krem', 'siyah'], 899, null, 'f', ['65-serisi', 'tribun-kulturu'], 'Numaralı etiketli özel seri.', 'ARŞİV 65'],
-    ['OK-003', 'Göl Gecesi Özel Atkı', 'ozel-koleksiyon', 'scarf', 'type', ['siyah', 'kirmizi'], 599, null, 'n', ['65-serisi', 'gol-serisi'], 'Jakar örgü, hediye kutusunda.', 'GÖL GECESİ', 'VAN 65'],
+    ['OK-001', 'Vanspor 1982 İmza Varsity Hoodie', 'ozel-koleksiyon', 'hoodie', 'wave65', ['siyah', 'kirmizi'], 1699, 1999, 'fn', ['65-serisi'], 'Sınırlı üretim planlanan imza hoodie.', 'VANSPOR 65'],
+    ['OK-002', 'Vanspor Tribün Arşivi Oversize Tişört', 'ozel-koleksiyon', 'oversize', 'tribune', ['beyaz', 'siyah'], 899, null, 'f', ['65-serisi', 'tribun-kulturu'], 'Numaralı etiketli özel seri.', 'VANSPOR 1982'],
+    ['OK-003', 'Vanspor Gece Maçı Özel Atkı', 'ozel-koleksiyon', 'scarf', 'type', ['siyah', 'kirmizi'], 599, null, 'n', ['65-serisi', 'gol-serisi'], 'Jakar örgü, hediye kutusunda.', 'GECE MAÇI', 'VANSPOR'],
 
-    ['MK-001', 'Memleket Kutusu – Klasik', 'memleket-kutusu', 'box', 'mountain', ['bordo', 'siyah'], 899, 1049, 'fb', ['memleket'], 'Atkı, kupa, sticker ve kartpostal.', 'VAN\'DAN SEVGİLERLE'],
-    ['MK-002', 'Memleket Kutusu – Kahvaltı', 'memleket-kutusu', 'box', 'tea', ['kirmizi', 'siyah'], 749, null, 'n', ['memleket'], 'Kupa, çay bardağı seti ve not kartı.', 'GÜNAYDIN VAN'],
+    ['MK-001', 'Vanspor Taraftar Kutusu – Klasik', 'memleket-kutusu', 'box', 'mountain', ['kirmizi', 'siyah'], 899, 1049, 'fb', ['memleket'], 'Atkı, kupa, sticker ve kartpostal.', 'VANSPOR\'DAN SEVGİLERLE'],
+    ['MK-002', 'Vanspor Taraftar Kutusu – Kahvaltı', 'memleket-kutusu', 'box', 'tea', ['kirmizi', 'siyah'], 749, null, 'n', ['memleket'], 'Kupa, çay bardağı seti ve not kartı.', 'GÜNAYDIN VANSPOR'],
 ];
 
 return compact('C', 'categories', 'collections', 'story', 'typeInfo', 'products');

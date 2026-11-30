@@ -43,7 +43,7 @@
                 </div>
             </div>
         </div>
-        <p class="mt-3 font-mono text-[10px] text-tas-500 flex items-start gap-1.5 leading-relaxed">@include('partials.icon', ['name' => 'info', 'class' => 'h-3.5 w-3.5']) Görseller temsilî ürün fotoğraflarıdır: baskı tasarımları özgündür, temel fotoğraflar Pexels lisanslıdır. Resmî lisanslı ürün değildir.</p>
+        <p class="mt-3 font-mono text-[10px] text-tas-500 flex items-start gap-1.5 leading-relaxed">@include('partials.icon', ['name' => 'info', 'class' => 'h-3.5 w-3.5']) Görseller temsilî ürün fotoğraflarıdır: baskı tasarımları Vanspor resmî mağaza demosu için özgün olarak çizildi, temel fotoğraflar Pexels lisanslıdır.</p>
     </div>
 
     {{-- Bilgi --}}
@@ -131,7 +131,7 @@
                         @else
                             @forelse($product->collections as $col)
                                 <a href="{{ route('collection', $col) }}" class="flex items-center gap-4 py-2 group">
-                                    <img src="{{ asset($col->image) }}" alt="" class="h-16 w-14 object-cover bg-white border-2 border-ink" loading="lazy">
+                                    <img src="{{ media($col->image) }}" alt="" class="h-16 w-14 object-cover bg-white border-2 border-ink" loading="lazy">
                                     <span><span class="block font-semibold text-ink group-hover:text-kirmizi">{{ $col->name }}</span><span class="text-xs">{{ $col->tagline }}</span></span>
                                 </a>
                             @empty

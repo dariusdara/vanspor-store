@@ -5,7 +5,7 @@
 <div class="container-x pt-10 lg:pt-14">
     <ol class="flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-wider text-tas-500">
         <li><a href="{{ route('cart.index') }}" class="hover:text-ink">1 · Sepet</a></li><li>—</li>
-        <li class="bg-asit text-ink border-2 border-ink px-2 py-0.5">2 · Teslimat bilgileri</li><li>—</li><li>3 · Onay</li>
+        <li class="bg-kirmizi text-white border-2 border-ink px-2 py-0.5">2 · Teslimat bilgileri</li><li>—</li><li>3 · Onay</li>
     </ol>
     <h1 class="h-display text-5xl lg:text-8xl mt-4 leading-[0.9]">Demo sipariş</h1>
     <form method="post" action="{{ route('checkout.store') }}" class="mt-10 grid lg:grid-cols-12 gap-10" novalidate>
